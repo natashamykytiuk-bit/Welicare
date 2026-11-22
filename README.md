@@ -9,14 +9,13 @@ I built Welicare solo, while studying Computer Engineering at UBC. This README c
 **Status:** Welicare is actively being built and is not on the App Store yet. The core loop (accounts, organizations, resident profiles, music and video) works end-to-end against a live backend. The AI features and music suggestions work but still need refining, and a handful of secondary screens are still placeholders.
 
 ## Screenshots
-**Mode Selection Screen**
-<img width="766" height="468" alt="mode-selection-screen" src="https://github.com/user-attachments/assets/8f415d81-019e-43f5-9174-93be77341d96" />
 
-**Resident View**
-<img width="769" height="472" alt="resident-view-1" src="https://github.com/user-attachments/assets/8eca04e8-0abb-4cb0-95a6-7aa1dc3b850d" />
-
-**Music Player**
-<img width="767" height="471" alt="music-player-1" src="https://github.com/user-attachments/assets/f2c34445-434c-4d74-b8c0-ab737d6e9749" />
+| | |
+|---|---|
+| **Mode Selection** — each role sees the modes it can use | **Resident Home** — large, calm activity tiles for residents |
+| <img src="docs/screenshots/mode-selection.png" alt="Mode selection screen" width="420"> | <img src="docs/screenshots/resident-home.png" alt="Resident home screen" width="420"> |
+| **Music Player** — staff-approved music and videos | **Memory Match** — a game with no way to lose |
+| <img src="docs/screenshots/music-player.png" alt="Music player" width="420"> | <img src="docs/screenshots/memory-match.png" alt="Memory Match game" width="420"> |
 
 ## Why I built this
 
@@ -37,6 +36,28 @@ Welicare takes this information and puts it somewhere it can actually be useful 
 **Organizations:** Care facilities are stored under organizations with an 8-character invite code, shown as two groups of four (for example `MGK7-4TXR`). Entering the code sends a join request that the organization's administrator approves. Residents belong to a facility, so any caregiver or administrator under a facility can find and manage profiles, with music libraries being scoped to facilities too. Volunteers can view residents and run sessions but can’t create or edit profiles. Family caregivers using Welicare at home have their own family organization automatically and manage the people they care for there. Once a resident is in a facility, family members can view the profile and share photos, and the facility’s staff keep it up to date.
 
 **Accessible Design:** The app interface was designed with older adults in mind. Atkinson Hyperlegible, created specifically for low-vision users, is used for body text and the app colour palette is designed to be high-contrast. Accessibility labels are also included on UI elements for VoiceOver and TalkBack compatibility. 
+
+## Dementia-appropriateness classifier (in progress)
+
+AI-generated content can be fluent and friendly and still be wrong for someone with dementia. "Do you remember your first teacher's name?" sounds warm, but it is a memory test the person may fail. The `ml/` folder holds the work on a classifier that checks every generated conversation starter, trivia question and activity instruction before a resident sees it. The plan is for production Welicare to use Claude to generate content and the trained classifier to screen it.
+
+**Labels.** Each item is labelled `OK` or with one or more failure categories, following a draft rubric ([ml/docs/rubric.md](ml/docs/rubric.md)) based on published dementia communication guidance:
+
+| Label | What it catches |
+|---|---|
+| `RECALL` | Asks for a specific memory or fact, so it feels like a test |
+| `COMPLEX` | Too many steps, compound sentences, abstract or hypothetical framing |
+| `DISTRESS` | Could trigger grief, fear or disorientation (loss, illness, "going home") |
+| `INFANTILIZING` | Talks down to an adult |
+| `CORRECTIVE` | Corrects, argues with or tests the person's sense of reality |
+
+When a labeller is unsure, the rubric says to flag the item rather than pass it: missing harmful content costs more than a false alarm.
+
+**Synthetic data.** Real resident data is never used. `generate_data.py` invents fictional resident profiles and asks Claude and OpenAI models for two kinds of items: good ones written to best practice, and subtly bad ones that each carry one of the flaws above. Every provider gets the same mix of good and bad prompts, so the classifier can't learn "which model wrote this" as a shortcut for "is this bad".
+
+**Labelling.** `peek.py` prints random samples for a quick review, and `to_labelstudio.py` turns the items into a [Label Studio](https://labelstud.io/) import file with each resident's profile shown alongside for context.
+
+**Status:** The rubric is a draft waiting for review by practitioners, and data generation and labelling are under way. Training (Hugging Face Transformers + PyTorch) and evaluation come next, and the classifier is not yet connected to the app.
 
 ## How it's built
 ```
@@ -160,6 +181,19 @@ The web portal has its own checks. Run them from the `app/web/` folder:
 | `npm run lint` | ESLint for the web portal (TypeScript + React hooks rules) |
 | `npm run build` | Type-checks (`tsc --noEmit`) and builds the web portal |
 | `npm test` | Vitest tests for the web portal |
+
+### ML project (`ml/`)
+
+Needs Python 3. From `ml/`:
+
+```bash
+pip install -r requirements.txt
+python src/generate_data.py --provider claude --n-profiles 50
+python src/peek.py 20 --mode subtly_bad
+python src/to_labelstudio.py
+```
+
+API keys go in `ml/.env` (gitignored): `ANTHROPIC_API_KEY`, plus `OPENAI_API_KEY` and `OPENAI_MODEL` for the OpenAI provider. Generated data stays in `ml/data/` and is not committed.
 
 ### Deploying
 
