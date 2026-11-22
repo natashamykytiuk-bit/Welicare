@@ -86,6 +86,17 @@ Where information goes, as currently configured. This describes the setup, not a
 
 **Not yet verified:** Anthropic's data-retention settings for this account, the Cloud Logging region, and whether the embedded player's external links (e.g. "Watch on YouTube") can take a resident out of the app on a real device.
 
+## Repository layout
+
+This repo holds two projects:
+
+| Folder | What's in it |
+|---|---|
+| `app/` | The Expo / React Native app, the web portal (`app/web/`), Cloud Functions (`app/functions/`), Firestore and Storage rules, and the Firebase config |
+| `ml/` | The machine-learning work (Python): data generation, labelling and notebooks |
+
+Run every app command below from `app/`.
+
 ## Development
 
 ### Prerequisites
@@ -93,19 +104,19 @@ Where information goes, as currently configured. This describes the setup, not a
 - **Node.js 22** (the Cloud Functions runtime is Node 22; the app works with 22+)
 - **Expo** — no global install needed, everything runs through `npx expo`
 - **Firebase CLI** — `npm install -g firebase-tools`, then `firebase login`
-- **Google Cloud CLI (`gcloud`)** — for Cloud Run permissions after deploying functions, and `gcloud auth application-default login` for the admin scripts in `scripts/`
+- **Google Cloud CLI (`gcloud`)** — for Cloud Run permissions after deploying functions, and `gcloud auth application-default login` for the admin scripts in `app/scripts/`
 - **Java (JDK 11 or newer)** — required by the Firestore emulator. On Windows, install e.g. [Eclipse Temurin](https://adoptium.net/) and check with `java -version`.
 
 ### Local setup (Windows)
 
 ```bash
 git clone https://github.com/natashamykytiuk-bit/Welicare.git
-cd Welicare
+cd Welicare/app
 npm install
 cd functions && npm install && cd ..
 ```
 
-Git Bash or PowerShell both work for the commands below.
+Git Bash or PowerShell both work for the commands below. Run them from the `app/` folder.
 
 ### Running the app
 
@@ -125,7 +136,7 @@ $env:EXPO_PUBLIC_USE_EMULATORS=1; npx expo start
 
 ### Admin scripts
 
-The scripts in `scripts/` (migrations, seeding) never assume a project; name it every time, e.g. `node scripts/migrateUsernames.js --project welicare`. Migrations are dry runs unless given `--apply`.
+The scripts in `app/scripts/` (migrations, seeding) never assume a project; name it every time, e.g. `node scripts/migrateUsernames.js --project welicare`. Migrations are dry runs unless given `--apply`.
 
 ### Checks
 
@@ -142,7 +153,7 @@ The scripts in `scripts/` (migrations, seeding) never assume a project; name it 
 
 The emulator scripts always use the project ID `demo-welicare`. Firebase treats `demo-` projects as local-only, so the emulators can never read or write production data.
 
-The web portal has its own checks. Run them from the `web/` folder:
+The web portal has its own checks. Run them from the `app/web/` folder:
 
 | Command | What it does |
 |---|---|
@@ -151,6 +162,8 @@ The web portal has its own checks. Run them from the `web/` folder:
 | `npm test` | Vitest tests for the web portal |
 
 ### Deploying
+
+From `app/`:
 
 ```bash
 firebase deploy --only firestore:rules
@@ -161,7 +174,7 @@ After a functions deploy, `firebase.json`'s `postdeploy` step runs `gcloud run s
 
 ### Secrets
 
-API keys for Anthropic and YouTube are stored in **Google Cloud Secret Manager** and read by the Cloud Functions at runtime (`defineSecret` in `functions/ai.js` and `functions/youtube.js`). They are never committed to the repo or shipped in the app. The Firebase web config in `firebaseConfig.js` is not a secret — it identifies the project, and access is controlled by Firebase Auth and `firestore.rules`.
+API keys for Anthropic and YouTube are stored in **Google Cloud Secret Manager** and read by the Cloud Functions at runtime (`defineSecret` in `app/functions/ai.js` and `app/functions/youtube.js`). They are never committed to the repo or shipped in the app. The Firebase web config in `app/firebaseConfig.js` is not a secret — it identifies the project, and access is controlled by Firebase Auth and `app/firestore.rules`.
 
 ## License
 
