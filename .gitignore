@@ -1,0 +1,14 @@
+# Monorepo root: the app (app/) and the ML project (ml/) each keep their own
+# .gitignore. This file only covers local files that live at the repo root.
+
+# Local-only agent instructions and AI-assistant files, not for GitHub
+.claude/
+CLAUDE.md
+AGENTS.md
+.agents/
+design-system/
+Claude outputs/
+
+# Stray dependency folder from before the move into app/
+node_modules/
+.DS_Store

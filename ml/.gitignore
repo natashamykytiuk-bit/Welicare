@@ -59,3 +59,6 @@ mlruns/
 
 # Env template stays local-only
 .env.example
+
+# Any local env file variant (e.g. .env.txt) holds API keys
+.env*

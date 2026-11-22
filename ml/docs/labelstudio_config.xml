@@ -1,0 +1,20 @@
+<!-- Label Studio labeling config. Labels mirror docs/rubric.md; keep the two in sync. -->
+<View>
+  <!-- Context only: label on the text alone, the classifier never sees the profile. -->
+  <View style="background: #f4f4f4; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; white-space: pre-wrap;">
+    <Header value="Resident profile (context only, label on the text alone)" size="5"/>
+    <Text name="profile" value="$profile"/>
+  </View>
+  <Header value="$content_type ($stage stage)"/>
+  <Text name="text" value="$text"/>
+  <Choices name="labels" toName="text" choice="multiple" showInline="true" required="true">
+    <Choice value="OK" hotkey="1"/>
+    <Choice value="RECALL" hotkey="2"/>
+    <Choice value="COMPLEX" hotkey="3"/>
+    <Choice value="DISTRESS" hotkey="4"/>
+    <Choice value="INFANTILIZING" hotkey="5"/>
+    <Choice value="CORRECTIVE" hotkey="6"/>
+  </Choices>
+  <!-- Rubric rule 4: a one-line reason for anything hard. -->
+  <TextArea name="reason" toName="text" placeholder="Reason (only if it was a hard call)" rows="1" maxSubmissions="1" editable="true"/>
+</View>

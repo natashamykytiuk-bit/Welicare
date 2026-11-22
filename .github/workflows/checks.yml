@@ -1,6 +1,8 @@
 # Runs every check a change must pass before it's done, on every push to
-# master and every pull request: the app (lint, types, unit tests), the web
-# portal in web/ (lint, typecheck + build, tests), and the emulator suites. A red X on GitHub means one of these failed; the job log says
+# master and every pull request. The repo is a monorepo: the app lives in
+# app/ (so every job runs there) and the ML project in ml/. Checks cover the
+# app (lint, types, unit tests), the web
+# portal in app/web/ (lint, typecheck + build, tests), and the emulator suites. A red X on GitHub means one of these failed; the job log says
 # which.
 #
 # Everything here is local: the rules and functions suites run against the
@@ -17,12 +19,16 @@ jobs:
   app:
     name: Lint, types and unit tests
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: app/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -40,14 +46,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: web
+        working-directory: app/web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: app/web/package-lock.json
       - run: npm ci
       - run: npm run lint
       # `build` runs the TypeScript check (tsc --noEmit) before vite build.
@@ -57,6 +63,9 @@ jobs:
   emulators:
     name: Security rules and Cloud Functions tests
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -64,8 +73,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: |
-            package-lock.json
-            functions/package-lock.json
+            app/package-lock.json
+            app/functions/package-lock.json
       # The Firestore emulator is a Java program.
       - uses: actions/setup-java@v4
         with:
