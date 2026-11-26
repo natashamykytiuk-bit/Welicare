@@ -62,7 +62,7 @@ export default function OurStoryPage() {
           </p>
           <p className="lead">
             Caregiving is unique. In a world increasingly reliant on AI and automation, this job can't
-            be handed off. We cannot take the humanity out of caregiving, but we can use tools like AI
+            be handed off. We cannot take the humanity out of caregiving, but we can use tools like Welicare
             to make caregiving easier.
           </p>
           <p className="story-signoff">— Natasha Mykytiuk, founder</p>
