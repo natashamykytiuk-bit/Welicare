@@ -68,3 +68,25 @@ export const radii = {
   lg: 22,
   circular: 999,
 };
+
+// Corner radius for a rounded element nested inside a rounded container, so
+// the two corners share a centre and the gap looks even all the way round.
+//   outer: the container's radius (measured from its outside edge)
+//   inset: the container's border width + padding between the two edges
+//   own:   the radius the child would use on its own (defaults to radii.sm)
+// For small insets it is plain concentric maths, outer − inset. That would
+// shrink to 4, 2, 0 on roomy paddings and the corners stop reading as a
+// pair, so it never drops below outer / 2; from where it hits that floor
+// (inset = outer / 2) it eases back up to `own`, fully reached at
+// inset = 2 × outer, with a smoothstep (3t² − 2t³) so there is no kink at
+// either end. Rounded to whole points. Example values:
+//   outer 22: inset 24/25 → 12, inset 44+ → own
+//   outer 14: inset 16/17 → 10, inset 24 → 13
+export function nestedRadius(outer, inset, own = radii.sm) {
+  const floor = outer / 2;
+  const linear = outer - inset;
+  if (linear >= floor) return Math.min(own, Math.round(linear));
+  const t = Math.min(1, (inset - floor) / (2 * outer - floor));
+  const eased = t * t * (3 - 2 * t);
+  return Math.round(floor + (own - floor) * eased);
+}
