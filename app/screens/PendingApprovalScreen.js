@@ -185,14 +185,14 @@ export default function PendingApprovalScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 64, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 64, paddingBottom: 48 },
   spinner: { marginTop: 32 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
     marginTop: 16,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     color: colors.primary,
     backgroundColor: colors.mistBackground,
     borderRadius: radii.sm,
-    padding: 14,
+    padding: 16,
     marginBottom: 16,
   },
   button: {

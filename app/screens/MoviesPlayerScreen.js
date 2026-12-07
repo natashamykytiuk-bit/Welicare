@@ -161,7 +161,7 @@ export default function MoviesPlayerScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { flex: 1, padding: 28, paddingTop: 24, alignItems: 'center' },
+  content: { flex: 1, padding: 24, paddingTop: 24, alignItems: 'center' },
   backLink: {
     fontFamily: fonts.sansBold,
     fontSize: 15,
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: colors.textPrimary,
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   playerWrap: {
     flex: 1,
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mistBackground,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
+    gap: 8,
     paddingHorizontal: 16,
   },
   subtitle: {

@@ -58,7 +58,7 @@ export default function GamesScreen({ navigation, route }) {
 // like one continuous place for the resident.
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -91,10 +91,10 @@ const styles = StyleSheet.create({
     width: '48.5%',
     height: 132,
     borderRadius: radii.lg,
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 16,
   },
   tileLabel: {
     flex: 1,

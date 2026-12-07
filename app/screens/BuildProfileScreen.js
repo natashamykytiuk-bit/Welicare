@@ -632,7 +632,7 @@ export default function BuildProfileScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  headerRow: { paddingHorizontal: 24, paddingTop: 20 },
+  headerRow: { paddingHorizontal: 24, paddingTop: 24 },
   iconNoMargin: { marginBottom: 0 },
   heading: {
     fontFamily: fonts.serifBold,
@@ -652,10 +652,10 @@ const styles = StyleSheet.create({
   },
   savedBanner: {
     marginHorizontal: 24,
-    marginTop: 12,
+    marginTop: 8,
     backgroundColor: colors.mistBackground,
     borderRadius: radii.sm,
-    paddingVertical: 10,
+    paddingVertical: 8,
     alignItems: 'center',
   },
   savedBannerText: {
@@ -670,8 +670,8 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textTransform: 'uppercase',
     color: colors.textMuted,
-    marginTop: 28,
-    marginBottom: 12,
+    marginTop: 32,
+    marginBottom: 8,
   },
   field: { marginBottom: 16 },
   saveError: {
@@ -695,7 +695,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 14,
     color: colors.destructive,
-    marginTop: -12,
+    marginTop: -8,
     marginBottom: 16,
   },
   fieldLabel: {
@@ -722,7 +722,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: colors.textPrimary,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 16,
     minHeight: 56,
   },
   inputMultiline: { minHeight: 100 },

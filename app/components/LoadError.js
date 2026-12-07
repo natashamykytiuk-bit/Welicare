@@ -45,12 +45,12 @@ export default function LoadError({ onRetry, message, style }) {
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
-    gap: 12,
+    gap: 8,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.sm,
-    padding: 20,
+    padding: 24,
     marginVertical: 16,
   },
   message: {
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: colors.primary,
     borderRadius: radii.sm,
-    paddingHorizontal: 28,
+    paddingHorizontal: 24,
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',

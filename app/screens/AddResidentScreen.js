@@ -343,8 +343,8 @@ export default function AddResidentScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { flex: 1, padding: 28, paddingTop: 24 },
-  loading: { marginTop: 40 },
+  content: { flex: 1, padding: 24, paddingTop: 24 },
+  loading: { marginTop: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
@@ -367,8 +367,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.primary,
     fontSize: 15,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 21,
   },
   errorBanner: {
@@ -379,8 +379,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 15,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 21,
   },
   label: {
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.textPrimary,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 16,
     minHeight: 56,
     marginBottom: 24,
   },

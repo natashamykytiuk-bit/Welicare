@@ -86,13 +86,13 @@ export default function JoinOrganizationScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
     marginTop: 16,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   errorBanner: {
     fontFamily: fonts.sansRegular,
@@ -102,8 +102,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 16,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 22,
   },
   body: {
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 23,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   label: {
     fontFamily: fonts.sansBold,
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     borderColor: colors.borderStrong,
     borderRadius: radii.sm,
     paddingHorizontal: 16,
-    paddingVertical: 15,
+    paddingVertical: 16,
     fontSize: 16,
     color: colors.textPrimary,
     marginBottom: 24,
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: colors.primary,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     alignItems: 'center',
     minHeight: 56,
     justifyContent: 'center',

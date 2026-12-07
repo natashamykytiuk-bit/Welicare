@@ -122,6 +122,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.textMuted,
     textAlign: 'center',
-    marginBottom: 12,
+    marginBottom: 8,
   },
 });

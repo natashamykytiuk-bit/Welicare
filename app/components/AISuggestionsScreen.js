@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    marginTop: 6,
+    marginTop: 4,
     paddingVertical: 4,
   },
   flagButtonText: {
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
@@ -423,7 +423,7 @@ const styles = StyleSheet.create({
     color: colors.secondary,
     backgroundColor: colors.mistBackground,
     borderRadius: radii.sm,
-    padding: 12,
+    padding: 16,
     marginBottom: 16,
   },
   spinner: { marginTop: 16 },
@@ -437,8 +437,8 @@ const styles = StyleSheet.create({
   tips: {
     backgroundColor: colors.mistBackground,
     borderRadius: radii.sm,
-    padding: 12,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
   },
   tipsHeading: {
     fontFamily: fonts.sansBold,
@@ -456,19 +456,19 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansBold,
     fontSize: 18,
     color: colors.textPrimary,
-    marginBottom: 2,
+    marginBottom: 0,
   },
   ideaWhy: {
     fontFamily: fonts.sansRegular,
     fontSize: 14,
     color: colors.textMuted,
     lineHeight: 20,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   lineRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginTop: 6,
+    marginTop: 4,
   },
   lineText: {
     flex: 1,

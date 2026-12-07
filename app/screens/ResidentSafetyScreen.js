@@ -182,12 +182,12 @@ export default function ResidentSafetyScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
@@ -220,19 +220,19 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 15,
     color: colors.destructive,
-    marginTop: 12,
+    marginTop: 8,
   },
   savedNote: {
     fontFamily: fonts.sansBold,
     fontSize: 15,
     color: colors.primary,
-    marginTop: 12,
+    marginTop: 8,
   },
   readOnlyNote: {
     fontFamily: fonts.sansRegular,
     fontSize: 14,
     color: colors.textMuted,
-    marginTop: 12,
+    marginTop: 8,
   },
   saveButton: {
     backgroundColor: colors.primary,

@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  actions: { flexDirection: 'row', gap: 20, marginTop: 10 },
+  actions: { flexDirection: 'row', gap: 24, marginTop: 8 },
   link: { fontFamily: fonts.sansBold, fontSize: 15, color: colors.primary },
   removeLink: { fontFamily: fonts.sansBold, fontSize: 15, color: colors.textMuted },
 });

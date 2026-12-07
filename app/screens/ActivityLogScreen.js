@@ -154,19 +154,19 @@ function formatWhen(at) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 24,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   spinner: { marginTop: 24 },
   empty: {
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     padding: 16,
-    marginBottom: 10,
+    marginBottom: 8,
   },
   sentence: {
     fontFamily: fonts.sansRegular,

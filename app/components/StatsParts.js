@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   periodRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
   periodChip: {
     minHeight: 40,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     justifyContent: 'center',
     borderRadius: radii.circular,
     borderWidth: 1,
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   periodChipOn: { backgroundColor: colors.mistBackground, borderColor: colors.primary },
   periodText: { fontFamily: fonts.sansRegular, fontSize: 14, color: colors.textPrimary },
   periodTextOn: { fontFamily: fonts.sansBold },
-  tileRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 20 },
+  tileRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 24 },
   tile: {
     flexGrow: 1,
     flexBasis: 140,
@@ -118,8 +118,8 @@ const styles = StyleSheet.create({
   barHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    gap: 12,
-    marginBottom: 6,
+    gap: 8,
+    marginBottom: 4,
   },
   barName: { flex: 1, fontFamily: fonts.sansBold, fontSize: 16, color: colors.textPrimary },
   barTime: { fontFamily: fonts.sansBold, fontSize: 16, color: colors.textPrimary },
@@ -130,5 +130,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   barFill: { height: '100%', borderRadius: radii.circular, backgroundColor: colors.primary },
-  barMeta: { fontFamily: fonts.sansRegular, fontSize: 13, color: colors.textMuted, marginTop: 6 },
+  barMeta: { fontFamily: fonts.sansRegular, fontSize: 13, color: colors.textMuted, marginTop: 4 },
 });

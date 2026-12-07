@@ -191,6 +191,13 @@ export default function SignInScreen({ navigation }) {
           value={password}
           onChangeText={setPassword}
           accessibilityLabel="Password"
+          // Pressing Enter/Return in the password field acts like tapping
+          // "Sign in"; skipped while a sign-in is already in flight so a
+          // double press can't fire two requests.
+          returnKeyType="go"
+          onSubmitEditing={() => {
+            if (!loading) handleSignIn();
+          }}
         />
 
         <TouchableOpacity
@@ -233,18 +240,18 @@ export default function SignInScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 30,
     color: colors.textPrimary,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   subheading: {
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
-    marginBottom: 36,
+    marginBottom: 32,
   },
   errorBanner: {
     fontFamily: fonts.sansRegular,
@@ -254,7 +261,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 16,
-    padding: 14,
+    padding: 16,
     marginBottom: 24,
     lineHeight: 22,
   },
@@ -273,10 +280,10 @@ const styles = StyleSheet.create({
     borderColor: colors.borderStrong,
     borderRadius: radii.sm,
     paddingHorizontal: 16,
-    paddingVertical: 15,
+    paddingVertical: 16,
     fontSize: 16,
     color: colors.textPrimary,
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
   },
   successBanner: {
@@ -287,17 +294,17 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.primary,
     fontSize: 16,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 22,
   },
   button: {
     backgroundColor: colors.primary,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     alignItems: 'center',
     marginTop: 8,
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
     justifyContent: 'center',
   },
@@ -306,9 +313,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
     justifyContent: 'center',
   },
@@ -327,7 +334,7 @@ const styles = StyleSheet.create({
   },
   switchLink: {
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 8,
   },
   switchLinkText: {
     fontFamily: fonts.sansRegular,

@@ -259,9 +259,9 @@ export default function CaregiverResidentsScreen({ navigation, viewOnly = false 
 }
 
 const styles = StyleSheet.create({
-  safetyButton: { paddingHorizontal: 10, marginRight: 4 },
+  safetyButton: { paddingHorizontal: 8, marginRight: 4 },
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { flex: 1, padding: 28, paddingTop: 24 },
+  content: { flex: 1, padding: 24, paddingTop: 24 },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
-    marginBottom: 20,
+    marginBottom: 24,
     lineHeight: 22,
   },
   errorBanner: {
@@ -288,29 +288,29 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 15,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 21,
   },
-  loading: { marginTop: 40 },
+  loading: { marginTop: 48 },
   emptyText: {
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 22,
-    marginTop: 20,
+    marginTop: 24,
   },
   list: { paddingBottom: 24 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 16,
     backgroundColor: colors.surface,
     borderRadius: radii.sm,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 14,
-    marginBottom: 12,
+    padding: 16,
+    marginBottom: 8,
     minHeight: 64,
   },
   avatar: {
@@ -336,11 +336,11 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 14,
     color: colors.textMuted,
-    marginTop: 2,
+    marginTop: 0,
   },
   // Error red, so residents still missing a life story stand out in the list.
   rowStatusTodo: { color: colors.destructive },
-  archivedSection: { marginTop: 20 },
+  archivedSection: { marginTop: 24 },
   archivedHeading: {
     fontFamily: fonts.sansBold,
     fontSize: 13,
@@ -353,10 +353,10 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 15,
     color: colors.textMuted,
-    marginBottom: 12,
+    marginBottom: 8,
     lineHeight: 21,
   },
-  archivedRowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  archivedRowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16 },
   // 48pt target, like the other secondary actions.
   restoreButton: {
     minHeight: 48,

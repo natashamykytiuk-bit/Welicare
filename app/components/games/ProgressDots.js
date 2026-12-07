@@ -24,8 +24,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: 12,
-    marginTop: 28,
+    gap: 8,
+    marginTop: 32,
   },
   dot: {
     width: 24,

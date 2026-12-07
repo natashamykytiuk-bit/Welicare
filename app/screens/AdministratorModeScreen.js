@@ -60,27 +60,27 @@ export default function AdministratorModeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 24,
-    marginBottom: 28,
+    marginBottom: 32,
   },
   card: {
     backgroundColor: colors.surface,
     borderRadius: radii.lg,
-    padding: 20,
+    padding: 24,
     borderWidth: 1,
     borderColor: colors.border,
-    marginBottom: 14,
+    marginBottom: 16,
   },
   cardTitle: {
     fontFamily: fonts.sansBold,

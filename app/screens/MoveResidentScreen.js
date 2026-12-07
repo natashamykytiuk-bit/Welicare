@@ -195,20 +195,20 @@ export default function MoveResidentScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
     marginTop: 8,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
     fontSize: 17,
     color: colors.textPrimary,
     lineHeight: 25,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   // The confirmation sits in a calm card (surface + border), not a warning
   // colour: it's a decision to read carefully, not an error.
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 20,
+    padding: 24,
     marginTop: 8,
   },
   errorBanner: {
@@ -228,8 +228,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 16,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 22,
   },
   label: {
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 56,
-    marginTop: 12,
+    marginTop: 8,
   },
   secondaryButtonText: { fontFamily: fonts.sansBold, color: colors.textPrimary, fontSize: 17 },
   // Corner radius for rounded controls sitting inside a card, so their

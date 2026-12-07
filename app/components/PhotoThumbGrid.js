@@ -119,7 +119,7 @@ function Thumb({ storagePath }) {
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cell: { width: 104 },
   thumb: {
     width: 104,
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mistBackground,
   },
   thumbImage: { width: '100%', height: '100%' },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
   meta: { flex: 1, fontFamily: fonts.sansRegular, fontSize: 13, color: colors.textMuted },
   deleteButton: {
     position: 'absolute',
@@ -167,9 +167,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 22,
-    marginBottom: 20,
+    marginBottom: 24,
   },
-  dialogButtons: { flexDirection: 'row', gap: 12 },
+  dialogButtons: { flexDirection: 'row', gap: 8 },
   cancelButton: {
     flex: 1,
     minHeight: 48,

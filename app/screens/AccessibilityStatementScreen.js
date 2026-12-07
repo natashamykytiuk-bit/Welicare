@@ -114,7 +114,7 @@ function SectionBlock({ heading, paragraphs = [], bullets = [] }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansBold,
     fontSize: 18,
     color: colors.primary,
-    marginTop: 20,
+    marginTop: 24,
     marginBottom: 8,
   },
   body: {
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: colors.textPrimary,
-    marginBottom: 10,
+    marginBottom: 8,
   },
   bullet: {
     fontFamily: fonts.sansRegular,

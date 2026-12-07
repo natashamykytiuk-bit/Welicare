@@ -314,12 +314,12 @@ export default function ActivityMenuScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   iconNoMargin: { marginBottom: 0 },
   headerBackSpacer: { width: 60, height: 60 },
@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.textPrimary,
   },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   iconButton: {
     width: 40,
     height: 40,
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mistBackground,
     borderRadius: radii.lg,
     overflow: 'hidden',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   bannerAccent: { width: 3, backgroundColor: colors.primary },
   bannerBody: { flex: 1, padding: 16 },
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 4,
   },
-  bannerIcon: { marginRight: 2 },
+  bannerIcon: { marginRight: 0 },
   bannerTitle: {
     flex: 1,
     fontFamily: fonts.sansBold,
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
-    marginBottom: 10,
+    marginBottom: 8,
     lineHeight: 22,
   },
   bannerAction: {
@@ -424,10 +424,10 @@ const styles = StyleSheet.create({
     width: '48.5%',
     height: 132,
     borderRadius: radii.lg,
-    paddingHorizontal: 18,
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 16,
   },
   tileIcon: { flexShrink: 0 },
   tileLabel: {

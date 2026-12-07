@@ -51,8 +51,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingHorizontal: 28,
-    paddingBottom: 36,
+    paddingHorizontal: 24,
+    paddingBottom: 32,
   },
   hero: {
     flex: 1,
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   // 773×248 image, kept at that shape.
-  logo: { width: 260, height: 83, marginBottom: 12 },
+  logo: { width: 260, height: 83, marginBottom: 8 },
   tagline: {
     fontFamily: fonts.sansRegular,
     fontSize: 17,
@@ -69,12 +69,12 @@ const styles = StyleSheet.create({
     lineHeight: 26,
   },
   actions: {
-    gap: 12,
+    gap: 8,
   },
   ctaButton: {
     backgroundColor: colors.primary,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     marginHorizontal: 24,
     alignItems: 'center',
     minHeight: 56,
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     borderWidth: 2,
     borderColor: colors.primary,
-    paddingVertical: 18,
+    paddingVertical: 16,
     marginHorizontal: 24,
     alignItems: 'center',
     minHeight: 56,

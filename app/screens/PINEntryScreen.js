@@ -259,8 +259,8 @@ const styles = StyleSheet.create({
   // ScrollView ignores the card's maxHeight and overflows uncontrollably
   // instead of clipping to it and scrolling its own content internally.
   cardScroll: { flexShrink: 1 },
-  cardContent: { padding: 28, paddingTop: 32, alignItems: 'center' },
-  loading: { marginTop: 20, marginBottom: 12 },
+  cardContent: { padding: 24, paddingTop: 32, alignItems: 'center' },
+  loading: { marginTop: 24, marginBottom: 8 },
   avatar: {
     width: 64,
     height: 64,
@@ -308,15 +308,15 @@ const styles = StyleSheet.create({
     borderRadius: nestedRadius(radii.lg, 24),
     color: colors.destructive,
     fontSize: 18,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 24,
     width: '100%',
     textAlign: 'center',
   },
   forgotLink: {
-    marginTop: 20,
-    paddingVertical: 10,
+    marginTop: 24,
+    paddingVertical: 8,
   },
   forgotLinkText: {
     fontFamily: fonts.sansRegular,

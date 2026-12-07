@@ -157,20 +157,20 @@ export default function HourTrackerScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
     marginTop: 16,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 23,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   spinner: { marginTop: 32 },
   card: {
@@ -178,8 +178,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 18,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
   },
   sectionTitle: { fontFamily: fonts.serifBold, fontSize: 20, color: colors.textPrimary },
   muted: {
@@ -187,12 +187,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.textMuted,
     lineHeight: 22,
-    marginTop: 12,
+    marginTop: 8,
   },
-  visitRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
+  visitRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 16 },
   visitBorder: { borderTopWidth: 1, borderTopColor: colors.border },
   visitText: { flex: 1 },
   visitTitle: { fontFamily: fonts.sansBold, fontSize: 16, color: colors.textPrimary },
-  visitMeta: { fontFamily: fonts.sansRegular, fontSize: 14, color: colors.textMuted, marginTop: 2 },
+  visitMeta: { fontFamily: fonts.sansRegular, fontSize: 14, color: colors.textMuted, marginTop: 0 },
   visitTime: { fontFamily: fonts.sansBold, fontSize: 16, color: colors.textPrimary },
 });

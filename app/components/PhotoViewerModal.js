@@ -99,8 +99,8 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     paddingHorizontal: 32,
-    paddingTop: 20,
-    paddingBottom: 36,
+    paddingTop: 24,
+    paddingBottom: 32,
     backgroundColor: 'rgba(26,46,37,0.75)',
   },
   caption: {

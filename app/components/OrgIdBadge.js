@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
     gap: 8,
     backgroundColor: colors.mistBackground,
     borderRadius: radii.circular,
-    paddingVertical: 6,
-    paddingHorizontal: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
     marginBottom: 16,
   },
   label: {

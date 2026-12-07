@@ -298,19 +298,19 @@ export default function ModeSelectionScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   // 773×248 image, kept at that shape at roughly the old text logo's height.
   logo: { width: 112, height: 36 },
   headerRight: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
   },
   userInfo: { alignItems: 'flex-end', maxWidth: 160 },
   userName: {
@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   iconButton: {
     width: 40,
@@ -357,14 +357,14 @@ const styles = StyleSheet.create({
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
-    marginBottom: 20,
+    marginBottom: 24,
   },
-  loading: { marginTop: 40 },
+  loading: { marginTop: 48 },
   residentCard: {
     backgroundColor: colors.primary,
     borderRadius: radii.lg,
     padding: 24,
-    marginBottom: 20,
+    marginBottom: 24,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -389,14 +389,14 @@ const styles = StyleSheet.create({
   modeGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    gap: 8,
   },
   card: {
     flexBasis: '47%',
     flexGrow: 1,
     backgroundColor: colors.surface,
     borderRadius: radii.sm,
-    padding: 18,
+    padding: 16,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -404,13 +404,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 8,
   },
   pinBadge: {
     backgroundColor: colors.mistBackground,
     borderRadius: radii.circular,
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 4,
   },
   pinBadgeText: {
     fontFamily: fonts.sansBold,

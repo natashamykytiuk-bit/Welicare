@@ -62,7 +62,7 @@ export default function CareHomeConnectionScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
@@ -82,15 +82,15 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 18,
+    padding: 16,
     marginBottom: 16,
   },
-  cardIcon: { marginBottom: 10 },
+  cardIcon: { marginBottom: 8 },
   cardTitle: {
     fontFamily: fonts.sansBold,
     fontSize: 18,
     color: colors.textPrimary,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   cardBody: {
     fontFamily: fonts.sansRegular,

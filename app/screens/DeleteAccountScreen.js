@@ -140,7 +140,7 @@ export default function DeleteAccountScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: colors.textMuted,
     lineHeight: 26,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   errorBanner: {
     fontFamily: fonts.sansRegular,
@@ -162,8 +162,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 16,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 22,
   },
   label: {
@@ -181,10 +181,10 @@ const styles = StyleSheet.create({
     borderColor: colors.borderStrong,
     borderRadius: radii.sm,
     paddingHorizontal: 16,
-    paddingVertical: 15,
+    paddingVertical: 16,
     fontSize: 16,
     color: colors.textPrimary,
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
   },
   // Destructive red rather than the usual primary, so it's unmistakably
@@ -192,10 +192,10 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: colors.destructive,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     alignItems: 'center',
     marginTop: 8,
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
     justifyContent: 'center',
   },

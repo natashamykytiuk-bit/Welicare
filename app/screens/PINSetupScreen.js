@@ -122,7 +122,7 @@ export default function PINSetupScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 56, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 56, paddingBottom: 48 },
   stepIndicator: {
     fontFamily: fonts.sansBold,
     fontSize: 13,
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
@@ -151,8 +151,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 18,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 24,
   },
   stageLabel: {

@@ -81,7 +81,7 @@ export default function ResidentPhotoManageScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 22,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   message: {
     fontFamily: fonts.sansRegular,
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
     backgroundColor: colors.mistBackground,
     borderRadius: radii.sm,
-    padding: 12,
+    padding: 16,
     marginBottom: 16,
   },
 });

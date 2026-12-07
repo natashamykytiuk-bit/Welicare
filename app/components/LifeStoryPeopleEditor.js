@@ -119,8 +119,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.sm,
-    padding: 12,
-    marginBottom: 12,
+    padding: 16,
+    marginBottom: 8,
   },
   input: {
     backgroundColor: colors.background,
@@ -131,9 +131,9 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: colors.textPrimary,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 16,
     minHeight: 56,
-    marginBottom: 10,
+    marginBottom: 8,
   },
   notes: { minHeight: 80 },
   footer: {
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   checkRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     minHeight: 48,
     flexShrink: 1,
   },
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 14,
     color: colors.textMuted,
-    marginTop: 2,
+    marginTop: 0,
   },
   addButton: {
     flexDirection: 'row',

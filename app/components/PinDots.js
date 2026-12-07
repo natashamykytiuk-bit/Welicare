@@ -24,7 +24,7 @@ export default function PinDots({ value, length = 4 }) {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    gap: 14,
+    gap: 16,
     justifyContent: 'center',
     marginBottom: 24,
   },

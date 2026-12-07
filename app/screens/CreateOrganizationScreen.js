@@ -117,7 +117,7 @@ export default function CreateOrganizationScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
@@ -133,8 +133,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 16,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 22,
   },
   label: {
@@ -152,16 +152,16 @@ const styles = StyleSheet.create({
     borderColor: colors.borderStrong,
     borderRadius: radii.sm,
     paddingHorizontal: 16,
-    paddingVertical: 15,
+    paddingVertical: 16,
     fontSize: 16,
     color: colors.textPrimary,
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
   },
   button: {
     backgroundColor: colors.primary,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     alignItems: 'center',
     minHeight: 56,
     justifyContent: 'center',

@@ -160,7 +160,7 @@ export default function EmailVerificationScreen({ route, onVerified }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { flex: 1, padding: 28, justifyContent: 'center' },
+  content: { flex: 1, padding: 24, justifyContent: 'center' },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 30,
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 24,
-    marginBottom: 28,
+    marginBottom: 32,
     textAlign: 'center',
   },
   emailText: {
@@ -188,8 +188,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 15,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 22,
   },
   successBanner: {
@@ -200,17 +200,17 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.primary,
     fontSize: 15,
-    padding: 14,
-    marginBottom: 20,
+    padding: 16,
+    marginBottom: 24,
     lineHeight: 22,
     textAlign: 'center',
   },
   button: {
     backgroundColor: colors.primary,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 16,
     minHeight: 56,
     justifyContent: 'center',
   },
@@ -219,9 +219,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.sm,
-    paddingVertical: 18,
+    paddingVertical: 16,
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
     justifyContent: 'center',
   },
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   },
   switchLink: {
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 8,
   },
   switchLinkText: {
     fontFamily: fonts.sansRegular,

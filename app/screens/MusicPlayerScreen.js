@@ -300,7 +300,7 @@ export default function MusicPlayerScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { flexGrow: 1, padding: 28, paddingTop: 24, alignItems: 'center' },
+  content: { flexGrow: 1, padding: 24, paddingTop: 24, alignItems: 'center' },
   backLink: {
     fontFamily: fonts.sansBold,
     fontSize: 15,
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
     // Left-aligned, matching the Up next rows below it.
     textAlign: 'left',
     alignSelf: 'stretch',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   titleArtist: { fontFamily: fonts.sansRegular, fontSize: 20, color: colors.textMuted },
   // Fixed 16:9 (YouTube's shape) instead of flex: 1, so the video is never
@@ -356,7 +356,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mistBackground,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
+    gap: 8,
     paddingHorizontal: 16,
   },
   controls: {
@@ -391,9 +391,9 @@ const styles = StyleSheet.create({
   upNextItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     minHeight: 48,
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },

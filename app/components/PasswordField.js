@@ -12,6 +12,10 @@ export default function PasswordField({
   autoComplete,
   accessibilityLabel,
   error,
+  // Optional: lets a form submit when the user presses Enter/Return in the
+  // field (e.g. SignInScreen signs in without needing to tap the button).
+  onSubmitEditing,
+  returnKeyType,
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -28,6 +32,8 @@ export default function PasswordField({
           value={value}
           onChangeText={onChangeText}
           accessibilityLabel={accessibilityLabel}
+          onSubmitEditing={onSubmitEditing}
+          returnKeyType={returnKeyType}
         />
         <TouchableOpacity
           onPress={() => setVisible((v) => !v)}
@@ -57,29 +63,29 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.borderStrong,
     borderRadius: radii.sm,
-    marginBottom: 20,
+    marginBottom: 24,
     minHeight: 56,
   },
   wrapperError: {
     borderColor: colors.destructive,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   input: {
     flex: 1,
     fontFamily: fonts.sansRegular,
     paddingHorizontal: 16,
-    paddingVertical: 15,
+    paddingVertical: 16,
     fontSize: 16,
     color: colors.textPrimary,
   },
   eyeButton: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   errorText: {
     fontFamily: fonts.sansRegular,
     color: colors.destructive,
     fontSize: 13,
-    marginBottom: 14,
-    marginLeft: 2,
+    marginBottom: 16,
+    marginLeft: 0,
   },
 });

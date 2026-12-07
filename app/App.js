@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   loadError: {
     flex: 1,
     justifyContent: 'center',
-    padding: 28,
+    padding: 24,
     backgroundColor: colors.background,
   },
 });

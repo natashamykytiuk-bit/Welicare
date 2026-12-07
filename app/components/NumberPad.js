@@ -58,7 +58,7 @@ export default function NumberPad({ onDigit, onBackspace, disabled }) {
 // same size everywhere it's dropped, regardless of whether the surrounding
 // screen stretches or center-aligns its content.
 const KEY_SIZE = 76;
-const KEY_GAP = 18;
+const KEY_GAP = 16;
 
 const styles = StyleSheet.create({
   // alignItems: 'center' keeps each row centered within whatever width the

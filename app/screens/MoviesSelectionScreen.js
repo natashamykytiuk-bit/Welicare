@@ -242,7 +242,7 @@ export default function MoviesSelectionScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   filterLabel: {
     fontFamily: fonts.sansBold,
@@ -272,16 +272,16 @@ const styles = StyleSheet.create({
     color: colors.secondary,
     backgroundColor: colors.mistBackground,
     borderRadius: radii.sm,
-    padding: 12,
+    padding: 16,
     marginTop: 16,
   },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 16,
     backgroundColor: colors.surface,
     borderRadius: radii.sm,
-    padding: 14,
+    padding: 16,
     borderWidth: 1,
     borderColor: colors.border,
     marginTop: 16,
@@ -306,6 +306,6 @@ const styles = StyleSheet.create({
   cardActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 16,
   },
 });

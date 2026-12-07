@@ -141,9 +141,9 @@ const styles = StyleSheet.create({
   area: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   phraseCard: {
     maxWidth: 900,
-    paddingVertical: 40,
+    paddingVertical: 48,
     paddingHorizontal: 48,
-    marginBottom: 40,
+    marginBottom: 48,
     borderRadius: radii.lg,
     backgroundColor: colors.surface,
     borderWidth: 3,
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: 20,
+    gap: 24,
   },
   choice: {
     minWidth: 200,

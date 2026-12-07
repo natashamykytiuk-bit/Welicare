@@ -427,19 +427,19 @@ export default function ManageUsersScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 28, paddingTop: 24, paddingBottom: 48 },
+  content: { padding: 24, paddingTop: 24, paddingBottom: 48 },
   heading: {
     fontFamily: fonts.serifBold,
     fontSize: 26,
     color: colors.textPrimary,
-    marginBottom: 12,
+    marginBottom: 8,
   },
   body: {
     fontFamily: fonts.sansRegular,
     fontSize: 16,
     color: colors.textMuted,
     lineHeight: 23,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   spinner: { marginTop: 32 },
   note: {
@@ -448,7 +448,7 @@ const styles = StyleSheet.create({
     color: colors.primary,
     backgroundColor: colors.mistBackground,
     borderRadius: radii.sm,
-    padding: 14,
+    padding: 16,
   },
   successBanner: {
     fontFamily: fonts.sansRegular,
@@ -458,7 +458,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.primary,
     fontSize: 16,
-    padding: 14,
+    padding: 16,
     marginBottom: 16,
   },
   card: {
@@ -472,9 +472,9 @@ const styles = StyleSheet.create({
   memberRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 8,
     minHeight: 56,
-    paddingVertical: 12,
+    paddingVertical: 16,
   },
   memberRowBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
   memberText: { flex: 1 },
@@ -483,7 +483,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansRegular,
     fontSize: 14,
     color: colors.textMuted,
-    marginTop: 2,
+    marginTop: 0,
   },
   sectionLabel: {
     fontFamily: fonts.sansBold,
@@ -494,8 +494,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   pendingCard: { marginBottom: 24 },
-  pendingRow: { paddingBottom: 12 },
-  decideRow: { flexDirection: 'row', gap: 12 },
+  pendingRow: { paddingBottom: 16 },
+  decideRow: { flexDirection: 'row', gap: 8 },
   approveButton: {
     flex: 1,
     backgroundColor: colors.primary,
@@ -518,11 +518,11 @@ const styles = StyleSheet.create({
   removeButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 8 },
   removeText: { fontFamily: fonts.sansBold, fontSize: 15, color: colors.destructive },
   confirmCard: {
-    marginTop: 20,
+    marginTop: 24,
     borderWidth: 1,
     borderColor: colors.destructive,
     borderRadius: radii.sm,
-    padding: 18,
+    padding: 16,
     backgroundColor: colors.surface,
   },
   confirmText: {
@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     color: colors.destructive,
     fontSize: 15,
-    padding: 12,
+    padding: 16,
     marginBottom: 16,
   },
   label: {
@@ -558,7 +558,7 @@ const styles = StyleSheet.create({
     borderColor: colors.borderStrong,
     borderRadius: nestedRadius(radii.sm, 17),
     paddingHorizontal: 16,
-    paddingVertical: 15,
+    paddingVertical: 16,
     fontSize: 16,
     color: colors.textPrimary,
     marginBottom: 16,
@@ -570,7 +570,7 @@ const styles = StyleSheet.create({
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12,
+    marginBottom: 8,
   },
   disabled: { opacity: 0.5 },
   dangerButtonText: { fontFamily: fonts.sansBold, color: colors.white, fontSize: 17 },
