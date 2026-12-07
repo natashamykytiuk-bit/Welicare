@@ -15,7 +15,7 @@ import BackButton from '../components/BackButton';
 import FamilyAccessCard from '../components/FamilyAccessCard';
 import ResidentPhotoEditor from '../components/ResidentPhotoEditor';
 import { auth, db } from '../firebaseConfig';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import {
   PERIODS,
   formatDuration,
@@ -256,7 +256,7 @@ export default function ResidentProfileScreen({ navigation, route }) {
                 {mayArchive ? (
                   <View style={styles.buttonRow}>
                     <TouchableOpacity
-                      style={styles.primaryButton}
+                      style={[styles.primaryButton, styles.inCard]}
                       onPress={toggleArchived}
                       disabled={archiveBusy}
                       accessibilityRole="button"
@@ -301,7 +301,7 @@ export default function ResidentProfileScreen({ navigation, route }) {
               <View style={styles.buttonRow}>
                 {!lifeStoryDenied && mayEdit ? (
                   <TouchableOpacity
-                    style={styles.primaryButton}
+                    style={[styles.primaryButton, styles.inCard]}
                     onPress={() =>
                       navigation.navigate('BuildProfile', {
                         residentId,
@@ -356,7 +356,7 @@ export default function ResidentProfileScreen({ navigation, route }) {
                 </Text>
                 <View style={styles.buttonRow}>
                   <TouchableOpacity
-                    style={styles.primaryButton}
+                    style={[styles.primaryButton, styles.inCard]}
                     onPress={() =>
                       navigation.navigate('ResidentPhotoUpload', {
                         residentId,
@@ -426,7 +426,7 @@ export default function ResidentProfileScreen({ navigation, route }) {
                   </View>
 
                   {statsError ? (
-                    <Text style={styles.errorBanner} accessibilityRole="alert">
+                    <Text style={[styles.errorBanner, styles.inCard]} accessibilityRole="alert">
                       {statsError}
                     </Text>
                   ) : (
@@ -581,7 +581,7 @@ const styles = StyleSheet.create({
     gap: 8,
     minHeight: 48,
     paddingHorizontal: 18,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     borderWidth: 1,
     borderColor: colors.primary,
     marginTop: 8,
@@ -634,4 +634,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     lineHeight: 21,
   },
+  // Corner radius for rounded controls sitting inside a card, so their
+  // corners stay concentric with the card's (see nestedRadius in theme.js).
+  inCard: { borderRadius: nestedRadius(radii.sm, 17) },
 });

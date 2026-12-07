@@ -16,7 +16,7 @@ import ChipSelector from '../components/ChipSelector';
 import LoadError from '../components/LoadError';
 import { db } from '../firebaseConfig';
 import useActivitySession from '../hooks/useActivitySession';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import {
   MOVIE_DECADE_OPTIONS,
   MOVIE_GENRE_OPTIONS,
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   thumbnail: {
     width: 80,
     height: 48,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.mistBackground,
   },
   cardText: { flex: 1 },

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import {
   MAX_PEOPLE,
   PERSON_NAME_MAX_LENGTH,
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     fontFamily: fonts.sansRegular,
     fontSize: 18,
     color: colors.textPrimary,

@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 import BackButton from '../components/BackButton';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { formatOrgCode } from '../utils/inviteCode';
 import { previewResidentMove, requestResidentMove } from '../utils/residentManagement';
 
@@ -145,7 +145,7 @@ export default function MoveResidentScreen({ navigation, route }) {
               Only {org} can change this afterwards, so please make sure it’s the right place.
             </Text>
             <TouchableOpacity
-              style={[styles.button, busy && styles.buttonDisabled]}
+              style={[styles.button, styles.inCard, busy && styles.buttonDisabled]}
               onPress={handleConfirm}
               disabled={busy}
               activeOpacity={0.85}
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   secondaryButton: {
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.lg, 25),
     borderWidth: 1,
     borderColor: colors.border,
     alignItems: 'center',
@@ -279,4 +279,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   secondaryButtonText: { fontFamily: fonts.sansBold, color: colors.textPrimary, fontSize: 17 },
+  // Corner radius for rounded controls sitting inside a card, so their
+  // corners stay concentric with the card's (see nestedRadius in theme.js).
+  inCard: { borderRadius: nestedRadius(radii.lg, 25) },
 });

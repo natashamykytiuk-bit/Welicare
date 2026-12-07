@@ -16,7 +16,7 @@ import BackButton from './BackButton';
 import ChipSelector from './ChipSelector';
 import { initialsOf } from './ResidentAvatar';
 import { auth, db } from '../firebaseConfig';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { saveApprovedIds } from '../utils/approvedVideos';
 import { thumbnailForVideoId } from '../utils/musicLibrary';
 import { getCurrentUserFacilityId } from '../utils/musicLibraryQuery';
@@ -552,7 +552,7 @@ const styles = StyleSheet.create({
   thumbnail: {
     width: 48,
     height: 48,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.mistBackground,
   },
   cardText: { flex: 1 },

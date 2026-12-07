@@ -18,7 +18,7 @@ import BackButton from '../components/BackButton';
 import LoadError from '../components/LoadError';
 import Dropdown from '../components/Dropdown';
 import { auth, db } from '../firebaseConfig';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { fetchInviteCode, regenerateInviteCode } from '../utils/inviteCode';
 import { ORG_TYPES, PROVINCES } from '../utils/organizationOptions';
 import {
@@ -438,12 +438,12 @@ export default function OrganizationAdminScreen({ navigation }) {
                   Enter your password to edit this organization.
                 </Text>
                 {unlockError ? (
-                  <Text style={styles.errorBanner} accessibilityRole="alert">
+                  <Text style={[styles.errorBanner, styles.inCard]} accessibilityRole="alert">
                     {unlockError}
                   </Text>
                 ) : null}
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, styles.inCard]}
                   value={password}
                   onChangeText={setPassword}
                   placeholder="Password"
@@ -456,7 +456,7 @@ export default function OrganizationAdminScreen({ navigation }) {
                   accessibilityLabel="Password"
                 />
                 <TouchableOpacity
-                  style={[styles.button, (!password || unlocking) && styles.buttonDisabled]}
+                  style={[styles.button, styles.inCard, (!password || unlocking) && styles.buttonDisabled]}
                   onPress={handleUnlock}
                   disabled={!password || unlocking}
                   activeOpacity={0.85}
@@ -588,7 +588,7 @@ export default function OrganizationAdminScreen({ navigation }) {
                     />
                   </View>
                   {permissionError ? (
-                    <Text style={styles.errorBanner} accessibilityRole="alert">
+                    <Text style={[styles.errorBanner, styles.inCard]} accessibilityRole="alert">
                       {permissionError}
                     </Text>
                   ) : null}
@@ -603,7 +603,7 @@ export default function OrganizationAdminScreen({ navigation }) {
                     you're the only administrator.
                   </Text>
                   {transferError ? (
-                    <Text style={styles.errorBanner} accessibilityRole="alert">
+                    <Text style={[styles.errorBanner, styles.inCard]} accessibilityRole="alert">
                       {transferError}
                     </Text>
                   ) : null}
@@ -630,7 +630,7 @@ export default function OrganizationAdminScreen({ navigation }) {
                         {org.name || 'this organization'}?
                       </Text>
                       <TouchableOpacity
-                        style={[styles.button, transferring && styles.buttonDisabled]}
+                        style={[styles.button, styles.inCard, transferring && styles.buttonDisabled]}
                         onPress={handleTransfer}
                         disabled={transferring}
                         activeOpacity={0.85}
@@ -685,13 +685,13 @@ export default function OrganizationAdminScreen({ navigation }) {
                         can't be undone.
                       </Text>
                       {deleteError ? (
-                        <Text style={styles.errorBanner} accessibilityRole="alert">
+                        <Text style={[styles.errorBanner, styles.inCard]} accessibilityRole="alert">
                           {deleteError}
                         </Text>
                       ) : null}
                       <Text style={styles.label}>Type the organization's name to confirm</Text>
                       <TextInput
-                        style={styles.input}
+                        style={[styles.input, styles.inCard]}
                         value={confirmName}
                         onChangeText={setConfirmName}
                         placeholder={org.name ?? ''}
@@ -704,7 +704,7 @@ export default function OrganizationAdminScreen({ navigation }) {
                           has to be typed. */}
                       <TouchableOpacity
                         style={[
-                          styles.button,
+                          styles.button, styles.inCard,
                           styles.buttonDestructive,
                           (confirmName.trim() !== (org.name ?? '').trim() || deleting) &&
                             styles.buttonDisabled,
@@ -921,4 +921,7 @@ const styles = StyleSheet.create({
     color: colors.primary,
     textAlign: 'center',
   },
+  // Corner radius for rounded controls sitting inside a card, so their
+  // corners stay concentric with the card's (see nestedRadius in theme.js).
+  inCard: { borderRadius: nestedRadius(radii.sm, 17) },
 });

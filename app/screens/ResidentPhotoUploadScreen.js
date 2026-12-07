@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import BackButton from '../components/BackButton';
 import PhotoThumbGrid from '../components/PhotoThumbGrid';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import {
   MAX_CAPTION,
   MAX_PHOTOS_PER_PICK,
@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
   preview: {
     width: 88,
     height: 88,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.mistBackground,
   },
   pendingBody: { flex: 1 },
@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
     minHeight: 56,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     padding: 10,
     backgroundColor: colors.background,
     textAlignVertical: 'top',

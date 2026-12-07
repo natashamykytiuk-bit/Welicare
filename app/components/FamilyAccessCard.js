@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { createFamilyCode, listFamilyMembers, unlinkFamilyMember } from '../utils/familyLinks';
 
 // "Family access" card on ResidentProfileScreen, shown to Caregivers and
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   codeBox: {
     marginTop: 12,
     padding: 14,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.mistBackground,
   },
   code: {
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     gap: 8,
     minHeight: 48,
     paddingHorizontal: 18,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.primary,
     marginTop: 12,
   },
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 14,
     justifyContent: 'center',
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.destructive,
   },
   dangerButtonText: { fontFamily: fonts.sansBold, fontSize: 15, color: colors.white },

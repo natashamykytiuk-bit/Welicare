@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { auth, db } from '../firebaseConfig';
 import usePinInput from '../hooks/usePinInput';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { hashPin, isValidPin } from '../utils/pin';
 import { withTimeout } from '../utils/withTimeout';
 import LoadError from './LoadError';
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.destructiveBackground,
     borderColor: colors.destructive,
     borderWidth: 1,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.lg, 24),
     color: colors.destructive,
     fontSize: 16,
     padding: 12,

@@ -17,7 +17,7 @@ import UserAvatar from '../components/UserAvatar';
 import LoadError from '../components/LoadError';
 import OrgIdBadge from '../components/OrgIdBadge';
 import { auth, db } from '../firebaseConfig';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import {
   callApproveOrgMember,
   callDenyOrgMember,
@@ -381,7 +381,7 @@ export default function ManageUsersScreen({ navigation }) {
                   {`Remove ${removing.name}? They’ll lose access to every resident in this organization, and residents they added will be handed to you.`}
                 </Text>
                 {removeError ? (
-                  <Text style={styles.errorBanner} accessibilityRole="alert">
+                  <Text style={[styles.errorBanner, styles.inCard]} accessibilityRole="alert">
                     {removeError}
                   </Text>
                 ) : null}
@@ -499,7 +499,7 @@ const styles = StyleSheet.create({
   approveButton: {
     flex: 1,
     backgroundColor: colors.primary,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
@@ -509,7 +509,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
@@ -556,7 +556,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     paddingHorizontal: 16,
     paddingVertical: 15,
     fontSize: 16,
@@ -566,7 +566,7 @@ const styles = StyleSheet.create({
   },
   dangerButton: {
     backgroundColor: colors.destructive,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',
@@ -580,4 +580,7 @@ const styles = StyleSheet.create({
     color: colors.primary,
     textAlign: 'center',
   },
+  // Corner radius for rounded controls sitting inside a card, so their
+  // corners stay concentric with the card's (see nestedRadius in theme.js).
+  inCard: { borderRadius: nestedRadius(radii.sm, 17) },
 });

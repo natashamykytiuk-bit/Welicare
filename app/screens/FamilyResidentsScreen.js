@@ -16,7 +16,7 @@ import BackButton from '../components/BackButton';
 import LoadError from '../components/LoadError';
 import ResidentAvatar from '../components/ResidentAvatar';
 import { auth, db } from '../firebaseConfig';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { redeemFamilyCode } from '../utils/familyLinks';
 import { formatOrgCode } from '../utils/inviteCode';
 import { cancelResidentMove, isArchived, setResidentArchived } from '../utils/residentManagement';
@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
     gap: 8,
     borderWidth: 1,
     borderColor: colors.primary,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     paddingHorizontal: 16,
     minHeight: 48,
   },
@@ -440,7 +440,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     backgroundColor: colors.primary,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     paddingHorizontal: 16,
     minHeight: 48,
   },
@@ -466,7 +466,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.background,
     paddingHorizontal: 14,
     minHeight: 52,

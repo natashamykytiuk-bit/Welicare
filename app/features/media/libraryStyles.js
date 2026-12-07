@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, radii } from '../../theme';
+import { colors, fonts, radii, nestedRadius } from '../../theme';
 
 // Styles shared by the staff library screens and their parts, so music and
 // movies look identical.
@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
   artPlaceholder: {
     width: 48,
     height: 48,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.mistBackground,
     alignItems: 'center',
     justifyContent: 'center',
@@ -102,7 +102,7 @@ export const styles = StyleSheet.create({
   thumbnail: {
     width: 48,
     height: 48,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.mistBackground,
   },
   cardText: { flex: 1 },
@@ -251,7 +251,7 @@ export const styles = StyleSheet.create({
   },
   confirmRemoveButton: {
     flex: 1,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 24),
     backgroundColor: colors.destructive,
     paddingVertical: 14,
     alignItems: 'center',

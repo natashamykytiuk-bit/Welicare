@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { getPhotoUrl } from '../utils/residentPhotos';
 import UserAvatar from './UserAvatar';
 
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   cancelButton: {
     flex: 1,
     minHeight: 48,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.lg, 24),
     borderWidth: 1,
     borderColor: colors.border,
     alignItems: 'center',
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   confirmButton: {
     flex: 1,
     minHeight: 48,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.lg, 24),
     backgroundColor: colors.destructive,
     alignItems: 'center',
     justifyContent: 'center',

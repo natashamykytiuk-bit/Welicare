@@ -15,7 +15,7 @@ import BackButton from '../components/BackButton';
 import ChipSelector from '../components/ChipSelector';
 import { db } from '../firebaseConfig';
 import useActivitySession from '../hooks/useActivitySession';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import {
   MUSIC_DECADE_OPTIONS,
   thumbnailForVideoId,
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
   thumbnail: {
     width: 48,
     height: 48,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 17),
     backgroundColor: colors.mistBackground,
   },
   cardText: { flex: 1 },

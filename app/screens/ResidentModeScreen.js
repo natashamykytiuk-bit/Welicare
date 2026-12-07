@@ -17,7 +17,7 @@ import {
 import BackButton from '../components/BackButton';
 import ResidentAvatar from '../components/ResidentAvatar';
 import { auth, db } from '../firebaseConfig';
-import { colors, fonts, radii } from '../theme';
+import { colors, fonts, radii, nestedRadius } from '../theme';
 import { deleteResident, isArchived, setResidentArchived } from '../utils/residentManagement';
 import {
   canArchiveResident,
@@ -663,7 +663,7 @@ const styles = StyleSheet.create({
   confirmButton: {
     paddingVertical: 10,
     paddingHorizontal: 18,
-    borderRadius: radii.sm,
+    borderRadius: nestedRadius(radii.sm, 24),
     minWidth: 80,
     alignItems: 'center',
     justifyContent: 'center',
