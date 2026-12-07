@@ -592,7 +592,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  footerRow: { marginTop: 12, gap: 12 },
+  // Same side inset as a grid cell's padding, so the Guest Mode and Add
+  // Resident cards line up with the resident cards' edges above them.
+  footerRow: { marginTop: 12, gap: 12, paddingHorizontal: 6 },
   actionCard: {
     backgroundColor: colors.surface,
     borderRadius: radii.sm,
