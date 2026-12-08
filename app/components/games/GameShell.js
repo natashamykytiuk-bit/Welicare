@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts, radii } from '../../theme';
 import useActivitySession from '../../hooks/useActivitySession';
 import BackButton from '../BackButton';
@@ -69,6 +70,19 @@ import HomeButton from '../HomeButton';
 // view, so a resident who's enjoying a game is never stopped. Each round
 // is still logged as started and completed. The resident or caregiver
 // leaves with the usual back/home buttons.
+//
+// Pickers: a game can also offer a one-of-several choice shown above the
+// difficulty picker, e.g. Word Games' theme:
+//   pickers={[{ key: 'pack', label: 'Theme', options: [{ key: 'sayings', label: 'Sayings' }, ...] }]}
+// An option with an `icon` (an Ionicons name) is drawn as a tall card,
+// like picking a pack from a shelf, instead of a plain button. An optional
+// `color` ({ icon, bg } from theme.js) gives each card its own colour;
+// without one it uses the games accent.
+// With a picker, each row gets a small heading ("Theme", "Difficulty") so
+// the two rows of similar buttons don't read as one jumble. Games without
+// a picker keep the plain difficulty row.
+// The first option starts selected, and the chosen key arrives in
+// `options` (options.pack === 'sayings'), kept for Play again.
 const CONTINUOUS_SWITCH = { key: 'continuous', label: 'Keep playing' };
 
 export const DIFFICULTIES = [
@@ -83,6 +97,7 @@ export default function GameShell({
   description,
   completionMessage = 'Wonderful! You found them all.',
   switches = [],
+  pickers = [],
   activityId,
   route,
   playBackground,
@@ -92,7 +107,10 @@ export default function GameShell({
   const [difficulty, setDifficulty] = useState('gentle');
   // The game's extra switches, by key; all off until the caregiver turns
   // one on.
-  const [options, setOptions] = useState({});
+  // Pickers start on their first option.
+  const [options, setOptions] = useState(() =>
+    Object.fromEntries(pickers.map((picker) => [picker.key, picker.options[0]?.key]))
+  );
   // Bumped for every new round; used as the game's key so it remounts.
   const [round, setRound] = useState(0);
   const session = useActivitySession({
@@ -148,6 +166,16 @@ export default function GameShell({
                 {title}
               </Text>
               {description ? <Text style={styles.body}>{description}</Text> : null}
+              {pickers.map((picker) => (
+                <OptionRow
+                  key={picker.key}
+                  label={picker.label}
+                  options={picker.options}
+                  selectedKey={options[picker.key]}
+                  onSelect={(key) => setOptions((o) => ({ ...o, [picker.key]: key }))}
+                />
+              ))}
+              {pickers.length ? <SectionLabel text="Difficulty" /> : null}
               <View style={styles.difficultyRow} accessibilityRole="radiogroup">
                 {DIFFICULTIES.map((option) => {
                   const selected = option.key === difficulty;
@@ -223,6 +251,78 @@ export default function GameShell({
   );
 }
 
+// A row of large one-of-several buttons for a game's picker, styled like
+// the difficulty picker so the setup screen reads as one set of choices.
+function OptionRow({ label, options, selectedKey, onSelect }) {
+  return (
+    <>
+      {label ? <SectionLabel text={label} /> : null}
+      <View style={styles.difficultyRow} accessibilityRole="radiogroup">
+        {options.map((option) => {
+          const selected = option.key === selectedKey;
+          // Shared props: each option is a radio in the group.
+          const radio = {
+            onPress: () => onSelect(option.key),
+            activeOpacity: 0.8,
+            accessibilityRole: /** @type {const} */ ('radio'),
+            accessibilityState: { selected },
+            accessibilityLabel: option.label,
+          };
+          if (option.icon) {
+            // The card's own colour, or the games accent if it has none.
+            const tint = option.color ?? accent;
+            return (
+              <TouchableOpacity
+                key={option.key}
+                style={[
+                  styles.packCard,
+                  selected && [
+                    styles.packCardSelected,
+                    { backgroundColor: tint.bg, borderColor: tint.icon },
+                  ],
+                ]}
+                {...radio}
+              >
+                {/* The icon sits in a round badge that fills in when the
+                    pack is chosen, so "selected" doesn't rely on the
+                    border alone. */}
+                <View
+                  style={[styles.packIcon, { backgroundColor: selected ? tint.icon : tint.bg }]}
+                >
+                  <Ionicons
+                    name={option.icon}
+                    size={40}
+                    color={selected ? colors.white : tint.icon}
+                  />
+                </View>
+                <Text style={styles.packLabel}>{option.label}</Text>
+              </TouchableOpacity>
+            );
+          }
+          return (
+            <TouchableOpacity
+              key={option.key}
+              style={[styles.difficultyButton, selected && styles.difficultySelected]}
+              {...radio}
+            >
+              <Text style={styles.difficultyText}>{option.label}</Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+    </>
+  );
+}
+
+// The small heading over a row of setup choices ("Theme", "Difficulty").
+function SectionLabel({ text }) {
+  return (
+    <Text style={styles.sectionLabel} accessibilityRole="header">
+      {text}
+    </Text>
+  );
+}
+
 // The large rounded action button used for Start / Play again / Back to
 // games — wide, tall and with resident-scale text.
 function BigButton({ label, onPress, secondary }) {
@@ -276,6 +376,45 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     textAlign: 'center',
     marginBottom: 32,
+  },
+  // A theme "pack": a tall card with an icon badge and the name below.
+  packCard: {
+    width: 168,
+    minHeight: 184,
+    paddingVertical: 24,
+    paddingHorizontal: 16,
+    borderRadius: radii.lg,
+    borderWidth: 3,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    gap: 16,
+  },
+  // The chosen pack lifts slightly, as if pulled from the shelf.
+  // (Its colours come from the pack's tint, set inline.)
+  packCardSelected: {
+    transform: [{ translateY: -4 }],
+  },
+  packIcon: {
+    width: 72,
+    height: 72,
+    borderRadius: radii.circular,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  packLabel: {
+    fontFamily: fonts.sansBold,
+    fontSize: 24,
+    lineHeight: 30,
+    color: colors.textPrimary,
+    textAlign: 'center',
+  },
+  sectionLabel: {
+    fontFamily: fonts.sansBold,
+    fontSize: 24,
+    color: colors.textMuted,
+    textAlign: 'center',
+    marginBottom: 16,
   },
   difficultyRow: {
     flexDirection: 'row',

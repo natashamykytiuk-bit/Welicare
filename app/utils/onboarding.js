@@ -9,7 +9,7 @@
 //
 //   no profile doc   → FinishSignUp (sign-up stopped after the Auth account
 //                      was created — see SignUpScreen's finish-setup mode)
-//   no pinHash       → PINSetup
+//   no PIN (hasPin)  → PINSetup
 //   no orgId, but a join request waiting (pendingOrgId)
 //                    → PendingApproval
 //   no orgId         → JoinCreateOrganization
@@ -36,7 +36,9 @@ export function nextOnboardingRoute(userData) {
   // would be stuck. Send them to finish signing up instead.
   if (!userData) return 'FinishSignUp';
   const data = userData;
-  if (!data.pinHash) return 'PINSetup';
+  // hasPin is set by the setPin Cloud Function; pinHash is the old field
+  // accounts from before it still carry until verifyPin migrates them.
+  if (!data.hasPin && !data.pinHash) return 'PINSetup';
   if (!data.orgId && data.pendingOrgId) return 'PendingApproval';
   const needsOrg =
     data.role === 'Family Caregiver' ? !data.orgId && !data.orgStepSkipped : !data.orgId;

@@ -45,6 +45,8 @@
     "test:functions": "firebase emulators:exec --only auth,firestore,storage,functions --project demo-welicare \"jest -c tests/functions/jest.config.js\"",
     "seed:test-org": "node --env-file-if-exists=.env scripts/seed-test-org.js",
     "teardown:test-org": "node --env-file-if-exists=.env scripts/teardown-test-org.js",
+    "canary-alert": "node --env-file-if-exists=.env scripts/setupCanaryAlert.js",
+    "canaries": "node --env-file-if-exists=.env scripts/canaries.js",
     "metrics": "node --env-file-if-exists=.env scripts/launch-metrics.js"
   },
   "private": true,

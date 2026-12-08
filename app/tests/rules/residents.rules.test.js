@@ -357,43 +357,60 @@ describe('personal organization batch (createPersonalOrganization)', () => {
   });
 });
 
-describe('changing the PIN (security fix)', () => {
-  // "Change PIN" asks for the password first (ForgotPinScreen); these check
-  // the rules insist on it too, rather than trusting the app's screens.
+describe('the PIN is server-only (security fix)', () => {
+  // The PIN is set and checked by the setPin / verifyPin Cloud Functions
+  // (functions/pin.js). The app may not write it at all — not even with a
+  // fresh password — and can't reach its hash in pinSecrets/*.
   const me = (opts) => doc(as('caregiverA', opts), 'users', 'caregiverA');
-  const AN_HOUR = 60 * 60;
-  async function seedPin() {
+
+  it('the app cannot set, change or remove pinHash or hasPin', async () => {
+    await assertFails(setDoc(me({ signedInSecondsAgo: 60 }), { pinHash: 'h' }, { merge: true }));
+    await assertFails(setDoc(me({ signedInSecondsAgo: 60 }), { hasPin: true }, { merge: true }));
     await env.withSecurityRulesDisabled(async (ctx) => {
-      await updateDoc(doc(ctx.firestore(), 'users', 'caregiverA'), { pinHash: 'old-hash' });
+      await updateDoc(doc(ctx.firestore(), 'users', 'caregiverA'), {
+        pinHash: 'old',
+        hasPin: true,
+      });
     });
-  }
-
-  it('setting the first PIN works however long ago the person signed in', async () => {
-    await assertSucceeds(
-      setDoc(me({ signedInSecondsAgo: AN_HOUR }), { pinHash: 'first-hash' }, { merge: true })
-    );
+    await assertFails(updateDoc(me({ signedInSecondsAgo: 60 }), { pinHash: deleteField() }));
+    await assertFails(updateDoc(me({ signedInSecondsAgo: 60 }), { hasPin: false }));
   });
 
-  it('changing an existing PIN needs the password entered in the last few minutes', async () => {
-    await seedPin();
+  it("nobody can read or write another's — or their own — pinSecrets", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'pinSecrets', 'caregiverA'), { hash: 'x' });
+    });
+    await assertFails(getDoc(doc(as('caregiverA'), 'pinSecrets', 'caregiverA')));
+    await assertFails(setDoc(doc(as('caregiverA'), 'pinSecrets', 'caregiverA'), { hash: 'y' }));
+  });
+
+  it('other profile changes still work', async () => {
+    await assertSucceeds(updateDoc(me({ signedInSecondsAgo: 60 * 60 }), { fullName: 'Cara' }));
+  });
+});
+
+describe('usernames are 3–30 plain ASCII characters (security fix)', () => {
+  // Look-alike Unicode names (a Cyrillic "а" in "jane.doe") are refused on
+  // the server, not just by the app's own check.
+  const me = () => doc(as('caregiverA'), 'users', 'caregiverA');
+
+  it('a plain username can be set', async () => {
+    await assertSucceeds(updateDoc(me(), { username: 'jane.doe_2' }));
+  });
+
+  it('look-alike, too short and too long usernames are refused', async () => {
+    await assertFails(updateDoc(me(), { username: 'jаne.doe' }));
+    await assertFails(updateDoc(me(), { username: 'jane doe' }));
+    await assertFails(updateDoc(me(), { username: 'jd' }));
+    await assertFails(updateDoc(me(), { username: 'a'.repeat(31) }));
+  });
+
+  it('a look-alike username claim is refused even if the profile has it', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(doc(ctx.firestore(), 'users', 'caregiverA'), { username: 'jаne.doe' });
+    });
     await assertFails(
-      setDoc(me({ signedInSecondsAgo: AN_HOUR }), { pinHash: 'new-hash' }, { merge: true })
-    );
-    await assertSucceeds(
-      setDoc(me({ signedInSecondsAgo: 60 }), { pinHash: 'new-hash' }, { merge: true })
-    );
-  });
-
-  it("an existing PIN can't be removed to get around that", async () => {
-    await seedPin();
-    await assertFails(updateDoc(me({ signedInSecondsAgo: AN_HOUR }), { pinHash: deleteField() }));
-    await assertFails(updateDoc(me({ signedInSecondsAgo: 60 }), { pinHash: null }));
-  });
-
-  it('other profile changes are unaffected by an old sign-in', async () => {
-    await seedPin();
-    await assertSucceeds(
-      updateDoc(me({ signedInSecondsAgo: AN_HOUR }), { fullName: 'Cara Caregiver' })
+      setDoc(doc(as('caregiverA'), 'usernames', 'jаne.doe'), { uid: 'caregiverA' })
     );
   });
 });

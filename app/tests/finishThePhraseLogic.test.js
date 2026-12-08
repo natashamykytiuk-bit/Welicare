@@ -9,6 +9,7 @@ import {
   isRoundComplete,
 } from '../games/finishThePhrase/logic';
 import { PHRASES } from '../games/finishThePhrase/phrases';
+import { PACKS, packFor } from '../games/finishThePhrase/packs';
 
 // A repeatable "random" sequence, so each test sees the same shuffles.
 function seeded(seed = 1) {
@@ -91,5 +92,52 @@ describe('phrasesPerRound', () => {
     expect(phrasesPerRound('medium')).toBe(8);
     expect(phrasesPerRound('challenge')).toBe(10);
     expect(phrasesPerRound('unknown')).toBe(6);
+  });
+});
+
+// The themed packs (packs.js) and the Challenge-only hand-picked choices.
+
+describe('PACKS', () => {
+  it('has the five themes, each with enough phrases for a Gentle round', () => {
+    expect(PACKS.map((p) => p.key)).toEqual(['sayings', 'movies', 'songs', 'carols', 'hymns']);
+    for (const pack of PACKS) {
+      expect(pack.phrases.length).toBeGreaterThanOrEqual(PHRASES_BY_DIFFICULTY.challenge);
+    }
+  });
+
+  it('gives every themed phrase a source, a rights note and 3 sensible wrong words', () => {
+    for (const pack of PACKS.filter((p) => p.key !== 'sayings')) {
+      for (const p of pack.phrases) {
+        expect(p.source).toBeTruthy();
+        expect(p.rights).toBeTruthy();
+        expect(p.choices).toHaveLength(3);
+        // A wrong word must never be the answer itself.
+        expect(p.choices).not.toContain(p.answer);
+      }
+    }
+  });
+
+  it('falls back to Sayings for an unknown key', () => {
+    expect(packFor('nope').key).toBe('sayings');
+    expect(packFor('movies').key).toBe('movies');
+  });
+});
+
+describe('hand-picked wrong words', () => {
+  it('gives every phrase in every pack 3 sensible wrong words, never the answer', () => {
+    for (const pack of PACKS) {
+      for (const p of pack.phrases) {
+        expect(p.choices).toHaveLength(3);
+        expect(p.choices).not.toContain(p.answer);
+      }
+    }
+  });
+
+  it('uses them at every difficulty', () => {
+    for (const difficulty of ['gentle', 'medium', 'challenge']) {
+      for (const q of buildRound(difficulty, seeded(4))) {
+        for (const w of q.choices) expect([q.phrase.answer, ...q.phrase.choices]).toContain(w);
+      }
+    }
   });
 });

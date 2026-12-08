@@ -15,9 +15,7 @@ import PinDots from '../components/PinDots';
 import { auth, db } from '../firebaseConfig';
 import usePinInput from '../hooks/usePinInput';
 import { colors, fonts, radii, nestedRadius } from '../theme';
-import { hashPin, isValidPin } from '../utils/pin';
-
-const MAX_ATTEMPTS = 5;
+import { checkPin as checkPinOnServer, isValidPin, profileHasPin } from '../utils/pin';
 
 // Destinations that mean "leaving a mode" rather than "entering one" — the
 // reset below sends these through with animation: 'slide_from_left' so the
@@ -62,11 +60,15 @@ function initialsOf(name) {
 // below, giving the floating-card-over-dimmed-background look.
 export default function PINEntryScreen({ navigation, route }) {
   const destination = route?.params?.destination ?? 'ModeSelection';
-  // undefined while loading, null if the user has no PIN set up yet
-  const [storedHash, setStoredHash] = useState(undefined);
+  // undefined while loading, then whether this account has a PIN at all.
+  // The PIN itself is never sent to the device — guesses are checked by
+  // the verifyPin Cloud Function (utils/pin.js).
+  const [hasPin, setHasPin] = useState(undefined);
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState('');
-  const [attempts, setAttempts] = useState(0);
+  // Set once the server refuses further guesses (too many wrong ones). Kept
+  // on the server too, so reopening this screen doesn't reset it.
+  const [lockedOut, setLockedOut] = useState(false);
   const [checking, setChecking] = useState(false);
 
   // A failed read must not look like "no PIN set" — that shows a wrong,
@@ -89,7 +91,7 @@ export default function PINEntryScreen({ navigation, route }) {
         return;
       }
       if (cancelled) return;
-      setStoredHash(snap?.data()?.pinHash ?? null);
+      setHasPin(profileHasPin(snap?.data()));
       setDisplayName(snap?.data()?.fullName || snap?.data()?.username || 'your account');
     }
     load();
@@ -98,16 +100,15 @@ export default function PINEntryScreen({ navigation, route }) {
     };
   }, [reloadKey]);
 
-  const lockedOut = attempts >= MAX_ATTEMPTS;
-
   const { digits, handleDigit, handleBackspace, clear } = usePinInput({
     onComplete: checkPin,
     disabled: checking || lockedOut,
   });
 
-  // Called by usePinInput once all four digits are in.
+  // Called by usePinInput once all four digits are in. The guess goes to
+  // the server; only its verdict comes back.
   async function checkPin(next) {
-    if (!isValidPin(next) || !storedHash) {
+    if (!isValidPin(next) || !hasPin) {
       setError('No PIN has been set up for this account yet.');
       clear();
       return;
@@ -116,8 +117,8 @@ export default function PINEntryScreen({ navigation, route }) {
     setChecking(true);
     setError('');
     try {
-      const enteredHash = await hashPin(next);
-      if (enteredHash === storedHash) {
+      const verdict = await checkPinOnServer(next);
+      if (verdict === 'ok') {
         // navigation.reset (not navigate) clears everything before this
         // screen, so e.g. leaving Resident Mode can't be undone by just
         // pressing back afterward.
@@ -134,14 +135,19 @@ export default function PINEntryScreen({ navigation, route }) {
         });
         return;
       }
-      const nextAttempts = attempts + 1;
-      setAttempts(nextAttempts);
       clear();
-      setError(
-        nextAttempts >= MAX_ATTEMPTS
-          ? 'Too many incorrect attempts. Please try again later.'
-          : 'Incorrect PIN. Please try again.'
-      );
+      if (verdict === 'locked') {
+        setLockedOut(true);
+        setError('Too many incorrect attempts. Please wait 15 minutes, or use Forgot PIN.');
+      } else {
+        setError('Incorrect PIN. Please try again.');
+      }
+    } catch (e) {
+      // The check couldn't be made (offline, server error) — that's not a
+      // wrong PIN, so say so and let them try again.
+      console.error('[PINEntry] could not check PIN:', e?.code, e?.message);
+      clear();
+      setError("Couldn't check your PIN. Please check your connection and try again.");
     } finally {
       setChecking(false);
     }
@@ -173,7 +179,7 @@ export default function PINEntryScreen({ navigation, route }) {
           >
             {loadError ? (
               <LoadError onRetry={() => setReloadKey((k) => k + 1)} />
-            ) : storedHash === undefined ? (
+            ) : hasPin === undefined ? (
               <ActivityIndicator size="large" color={colors.primary} style={styles.loading} />
             ) : (
               <>

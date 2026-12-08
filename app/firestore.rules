@@ -207,10 +207,22 @@ service cloud.firestore {
         entryId.matches(me().orgId + '_[A-Za-z0-9_-]+');
     }
 
+    // A username: 3–30 plain ASCII letters, digits, periods and underscores
+    // — the same rule as isValidUsername (utils/validation.js). Enforced
+    // here too because the app's check runs only on the device: without
+    // it, a profile written straight to Firestore could take a look-alike
+    // name in another script ("jаne.doe" with a Cyrillic "а") that shows
+    // up identical to a real staff member's in member lists and the
+    // activity log. ASCII-only also rules out every Unicode normalisation
+    // and mixed-script trick, so no NFKC step is needed.
+    function validUsername(name) {
+      return name is string && name.matches('^[A-Za-z0-9._]{3,30}$');
+    }
+
     // A signed-in user can only read/write their own profile doc
     // (users/{their own uid}) — never anyone else's. This covers the
     // profile fields set at sign-up (email, username, role) and the
-    // pinHash added later by PINSetupScreen.
+    // hasPin flag the setPin Cloud Function adds later.
     match /users/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
 
@@ -235,9 +247,13 @@ service cloud.firestore {
         request.resource.data.role in ['Family Caregiver', 'Caregiver', 'Volunteer', 'Administrator'] &&
         !('orgId' in request.resource.data) &&
         !('pendingOrgId' in request.resource.data) &&
-        !('pendingSince' in request.resource.data);
+        !('pendingSince' in request.resource.data) &&
+        // The PIN is set only by the setPin Cloud Function (functions/pin.js).
+        !('pinHash' in request.resource.data) &&
+        !('hasPin' in request.resource.data) &&
+        (!('username' in request.resource.data) || validUsername(request.resource.data.username));
 
-      // Everything else on your own doc (username, pinHash, …) stays
+      // Everything else on your own doc (username, avatar, …) stays
       // self-editable, but never `role` — otherwise anyone could make
       // themselves an Administrator. Role changes only happen server-side
       // via the Admin SDK (transferOrgAdmin), which bypasses these rules.
@@ -260,24 +276,16 @@ service cloud.firestore {
       // the server time or removed.
       allow update: if request.auth != null && request.auth.uid == userId &&
         !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']) &&
-        // The PIN (pinHash, see utils/pin.js). Setting the FIRST one is
-        // open — onboarding can reach PINSetupScreen long after sign-in.
-        // Changing or removing an existing one needs the password to have
-        // been entered in the last 5 minutes (auth_time in the ID token is
-        // the last real sign-in or re-authentication, and the app can't
-        // change it) — which is what ForgotPinScreen does before handing
-        // over to PINSetupScreen. Without this, anyone holding a signed-in
-        // device could simply write a new PIN.
+        // The PIN is set and checked only by the setPin / verifyPin Cloud
+        // Functions (functions/pin.js), which keep a salted, slow hash where
+        // the app can't read it and count wrong guesses on the server. So
+        // the app may never write hasPin (the server's "a PIN is set" flag)
+        // or the old pinHash field — not even to remove it.
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['pinHash', 'hasPin']) &&
+        // A changed username must follow validUsername (see above).
         (
-          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['pinHash']) ||
-          (
-            request.resource.data.get('pinHash', null) is string &&
-            request.resource.data.pinHash.size() <= 200 &&
-            (
-              resource.data.get('pinHash', null) == null ||
-              request.time.toMillis() / 1000 - request.auth.token.auth_time <= 5 * 60
-            )
-          )
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['username']) ||
+          validUsername(request.resource.data.username)
         ) &&
         (
           !request.resource.data.diff(resource.data).affectedKeys().hasAny(['avatarPath']) ||
@@ -339,6 +347,7 @@ service cloud.firestore {
       allow create: if request.auth != null &&
         request.resource.data.keys().hasOnly(['uid']) &&
         request.resource.data.uid == request.auth.uid &&
+        usernameLower.matches('^[a-z0-9._]{3,30}$') &&
         getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username.trim().lower() == usernameLower;
       // Only the owner can release their own old username (used when
       // changing usernames).
@@ -764,6 +773,25 @@ service cloud.firestore {
       allow read, write: if false;
     }
     match /rateLimits/{id} {
+      allow read, write: if false;
+    }
+
+    // Honeypot records (functions/canaries.js, canaryTrap.js). Written only
+    // by Cloud Functions; no client can read, add, change or delete them,
+    // so an attacker who gets into an account can't see they were caught
+    // or erase the evidence. canaryHits is the tamper-resistant hit log;
+    // read these in the Firebase console or with `npm run canaries -- list
+    // --state`.
+    match /canaryHits/{id} {
+      allow read, write: if false;
+    }
+    match /canaryIncidents/{id} {
+      allow read, write: if false;
+    }
+    match /canaryBlocks/{id} {
+      allow read, write: if false;
+    }
+    match /canaryState/{id} {
       allow read, write: if false;
     }
 

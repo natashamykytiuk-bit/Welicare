@@ -66,3 +66,11 @@ Claude outputs/
 
 # Firebase CLI deploy cache
 .firebase/
+
+# Honeypot canaries (scripts/canaries.js): the live fake credentials and the
+# bait files rendered from them. Kept out of the public repo so the bait
+# doesn't look like a leaked secret and the registry doesn't give it away.
+# They exist only on the deploying machine; recreate them with
+# `npm run canaries -- rotate` (then reserve + deploy) on a fresh clone.
+/functions/canaries.json
+/scripts/legacy/

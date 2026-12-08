@@ -4,21 +4,22 @@ import BackButton from '../components/BackButton';
 import HomeButton from '../components/HomeButton';
 import { colors, fonts, radii } from '../theme';
 
-// The games a resident can pick. Memory Match is fully built (on the shared
-// GameShell); the others are still placeholders.
+// The games a resident can pick, plus Trivia (which moved here from the
+// activity menu). Each tile has its own colour from colors.gameTiles so
+// they're easy to tell apart. Trivia is still a placeholder.
 const GAMES = [
-  { label: 'Memory Match', screen: 'MemoryMatch', icon: 'grid-outline' },
-  { label: 'Word Games', screen: 'WordGames', icon: 'text-outline' },
-  { label: 'Molehunt', screen: 'Molehunt', icon: 'search-outline' },
+  { label: 'Memory Match', screen: 'MemoryMatch', icon: 'grid-outline', color: 'memoryMatch' },
+  { label: 'Word Games', screen: 'WordGames', icon: 'text-outline', color: 'wordGames' },
+  { label: 'Molehunt', screen: 'Molehunt', icon: 'search-outline', color: 'molehunt' },
+  { label: 'Trivia', screen: 'Trivia', icon: 'help-circle-outline', color: 'trivia' },
 ];
 
-// Resident Mode → Games. Same look as ActivityMenuScreen: large, uniform
-// tiles in the games accent colour with the icon beside a resident-scale
+// Resident Mode → Games & Trivia. Same look as ActivityMenuScreen: large,
+// uniform tiles, each in its own colour, with the icon beside a resident-scale
 // label. Header: back to the activity menu, plus the PIN-gated home icon
 // (HomeButton) like every other Resident Mode activity screen.
 export default function GamesScreen({ navigation, route }) {
   const residentId = route?.params?.residentId;
-  const accent = colors.activities.games;
 
   return (
     <SafeAreaView style={styles.flex}>
@@ -29,7 +30,7 @@ export default function GamesScreen({ navigation, route }) {
         </View>
 
         <Text style={styles.heading} accessibilityRole="header">
-          Games
+          Games & Trivia
         </Text>
         <Text style={styles.body}>Pick a game to play.</Text>
 
@@ -37,14 +38,14 @@ export default function GamesScreen({ navigation, route }) {
           {GAMES.map((game) => (
             <TouchableOpacity
               key={game.screen}
-              style={[styles.tile, { backgroundColor: accent.bg }]}
+              style={[styles.tile, { backgroundColor: colors.gameTiles[game.color].bg }]}
               // residentId passed along for future per-resident features.
               onPress={() => navigation.navigate(game.screen, { residentId })}
               activeOpacity={0.8}
               accessibilityRole="button"
               accessibilityLabel={game.label}
             >
-              <Ionicons name={game.icon} size={34} color={colors.textPrimary} />
+              <Ionicons name={game.icon} size={34} color={colors.gameTiles[game.color].icon} />
               <Text style={styles.tileLabel}>{game.label}</Text>
             </TouchableOpacity>
           ))}

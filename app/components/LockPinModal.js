@@ -5,7 +5,7 @@ import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { auth, db } from '../firebaseConfig';
 import usePinInput from '../hooks/usePinInput';
 import { colors, fonts, radii, nestedRadius } from '../theme';
-import { hashPin, isValidPin } from '../utils/pin';
+import { checkPin as checkPinOnServer, isValidPin, profileHasPin } from '../utils/pin';
 import { withTimeout } from '../utils/withTimeout';
 import LoadError from './LoadError';
 import NumberPad from './NumberPad';
@@ -13,7 +13,7 @@ import PinDots from './PinDots';
 
 // The PIN check behind the Resident Mode lock feature (see
 // contexts/ResidentLockContext.js) — same numpad/card look and the same
-// users/{uid}.pinHash verification as PINEntryScreen, but a plain component
+// server-side check (verifyPin, via utils/pin.js) as PINEntryScreen, but a plain component
 // modal instead of a navigated screen, since locking/unlocking/"let me
 // through" checks all need to happen in place on whatever activity screen
 // triggered them rather than navigating anywhere.
@@ -22,8 +22,9 @@ import PinDots from './PinDots';
 const PIN_LOAD_TIMEOUT_MS = 10000;
 
 export default function LockPinModal({ visible, onSuccess, onCancel }) {
-  // undefined while loading, null if the user has no PIN set up yet
-  const [storedHash, setStoredHash] = useState(undefined);
+  // undefined while loading, then whether this account has a PIN at all
+  // (the PIN itself never comes to the device).
+  const [hasPin, setHasPin] = useState(undefined);
   const [loadError, setLoadError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [error, setError] = useState('');
@@ -33,7 +34,7 @@ export default function LockPinModal({ visible, onSuccess, onCancel }) {
   // PIN typed quickly would be judged against nothing and called incorrect.
   const { digits, handleDigit, handleBackspace, clear } = usePinInput({
     onComplete: checkPin,
-    disabled: checking || storedHash === undefined,
+    disabled: checking || hasPin === undefined,
   });
 
   // Reset on every open (not just first mount) so a previous attempt's
@@ -47,15 +48,15 @@ export default function LockPinModal({ visible, onSuccess, onCancel }) {
     async function load() {
       const uid = auth.currentUser?.uid;
       setLoadError(false);
-      setStoredHash(undefined);
-      // A failed read must not leave storedHash null — then even the right
+      setHasPin(undefined);
+      // A failed read must not leave hasPin false — then even the right
       // PIN would be rejected as "Incorrect PIN" and the caregiver could be
       // stuck in locked Resident Mode. Show LoadError with Try again instead.
       try {
         const snap = uid
           ? await withTimeout(getDoc(doc(db, 'users', uid)), PIN_LOAD_TIMEOUT_MS)
           : null;
-        if (!cancelled) setStoredHash(snap?.data()?.pinHash ?? null);
+        if (!cancelled) setHasPin(profileHasPin(snap?.data()));
       } catch (e) {
         console.error('[LockPinModal] failed to load PIN:', e.code, e.message, e);
         if (!cancelled) setLoadError(true);
@@ -67,30 +68,37 @@ export default function LockPinModal({ visible, onSuccess, onCancel }) {
     };
   }, [visible, reloadKey, clear]);
 
-  // Called by usePinInput once all four digits are in.
+  // Called by usePinInput once all four digits are in. The guess is
+  // checked by the server, which also counts wrong ones.
   async function checkPin(pin) {
-    if (!isValidPin(pin) || !storedHash) {
+    if (!isValidPin(pin) || !hasPin) {
       setError('Incorrect PIN');
       clear();
       return;
     }
 
     setChecking(true);
-    let enteredHash = null;
+    let verdict = null;
     try {
-      enteredHash = await hashPin(pin);
+      verdict = await checkPinOnServer(pin);
     } catch (e) {
-      // Hashing is local, but if it ever fails, let them try again rather
-      // than leaving the pad disabled.
-      console.error('[LockPinModal] could not check PIN:', e);
+      // Offline or a server error: not a wrong PIN. Let them try again
+      // rather than leaving the pad disabled.
+      console.error('[LockPinModal] could not check PIN:', e?.code, e?.message);
     }
     setChecking(false);
-    if (enteredHash && enteredHash === storedHash) {
+    if (verdict === 'ok') {
       onSuccess();
-    } else {
-      setError('Incorrect PIN');
-      clear();
+      return;
     }
+    clear();
+    setError(
+      verdict === 'locked'
+        ? 'Too many attempts. Please wait 15 minutes, or use Forgot PIN.'
+        : verdict === 'wrong'
+          ? 'Incorrect PIN'
+          : "Couldn't check the PIN. Please try again."
+    );
   }
 
   return (
@@ -128,7 +136,7 @@ export default function LockPinModal({ visible, onSuccess, onCancel }) {
               <NumberPad
                 onDigit={handleDigit}
                 onBackspace={handleBackspace}
-                disabled={checking || storedHash === undefined}
+                disabled={checking || hasPin === undefined}
               />
             )}
           </View>

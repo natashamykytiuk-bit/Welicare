@@ -5,6 +5,12 @@ const { requireRecentLogin } = require('./authChecks');
 const { ACTIONS, logAudit, orgIsLogged } = require('./auditLog');
 const { otherAdmins } = require('./organizations');
 const { deleteResidentPhotos, getAdmin, trackedBulkWriter } = require('./shared');
+const {
+  FLAGGED_SIGNIN_MAX,
+  findCanaryOfKind,
+  isIpFlagged,
+  recordCanaryHit,
+} = require('./canaries');
 
 // In-app account deletion, called from DeleteAccountScreen. Removes this
 // person's own information; a real organization and its residents are
@@ -119,6 +125,9 @@ exports.deleteAccount = onCall(async (request) => {
 
   const usernames = await db.collection('usernames').where('uid', '==', uid).get();
   for (const snap of usernames.docs) writer.delete(snap.ref);
+  // The PIN's server-only hash and its wrong-guess counter (functions/pin.js).
+  writer.delete(db.doc(`pinSecrets/${uid}`));
+  writer.delete(db.doc(`rateLimits/pin_${uid}`));
   await writer.finish();
 
   // Their optional profile picture (utils/profilePhotos.js). Removed with
@@ -252,7 +261,25 @@ exports.resolveSignInEmail = onCall(async (request) => {
   const ip =
     (typeof forwarded === 'string' ? forwarded.split(',').pop().trim() : request.rawRequest?.ip) ||
     'unknown';
-  await countSignInAttempt(db, `signin_${hash(ip)}`, SIGNIN_LOOKUP_MAX);
+  // The fake admin username planted as bait (functions/canaries.js): no
+  // real account has it (it's reserved in usernames/ and points at a uid
+  // with no Auth user), so trying it is an attacker. Recorded here, then
+  // the request carries on and fails exactly like any wrong username.
+  // Whether the bait password was used too is noted, never the password.
+  const canaryUser = findCanaryOfKind('username', key);
+  if (canaryUser) {
+    const usedBaitPassword = !!findCanaryOfKind('password', password);
+    await recordCanaryHit(db, null, {
+      canary: canaryUser,
+      endpoint: 'resolveSignInEmail',
+      attempted: `sign-in as the canary admin username${usedBaitPassword ? ' with the bait password' : ''}`,
+      rawRequest: request.rawRequest,
+    });
+  }
+  // An address that used a canary gets a much smaller attempt limit
+  // (rate-limited, not blocked: real staff may share that address).
+  const ipMax = (await isIpFlagged(db, ip)) ? FLAGGED_SIGNIN_MAX : SIGNIN_LOOKUP_MAX;
+  await countSignInAttempt(db, `signin_${hash(ip)}`, ipMax);
   // Counted whether or not the username exists, so the limit itself doesn't
   // reveal which names are real.
   const usernameLimitRef = await countSignInAttempt(

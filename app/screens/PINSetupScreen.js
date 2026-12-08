@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
 import { useState } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text } from 'react-native';
 import NumberPad from '../components/NumberPad';
@@ -7,15 +7,15 @@ import usePinInput from '../hooks/usePinInput';
 import { auth, db } from '../firebaseConfig';
 import { colors, fonts, radii } from '../theme';
 import { nextOnboardingRoute } from '../utils/onboarding';
-import { hashPin } from '../utils/pin';
+import { savePin } from '../utils/pin';
 
-// Shown whenever a signed-in account has no pinHash saved yet — App.js
+// Shown whenever a signed-in account has no PIN saved yet — App.js
 // routes here from persisted state (utils/onboarding.js), so it comes back
 // after a restart, a later email verification or a new device, not only
 // straight after sign-up. Collects a 4-digit PIN twice via a tap-driven
-// number pad (to catch typos), hashes it, and saves it to this user's
-// Firestore doc — PINEntryScreen later reads that same field to verify
-// PIN attempts. The next step is decided by the same nextOnboardingRoute
+// number pad (to catch typos), and hands it to the setPin Cloud Function,
+// which stores a salted hash where the app can't read it and marks the
+// profile hasPin — PINEntryScreen's guesses are then checked by verifyPin. The next step is decided by the same nextOnboardingRoute
 // as App.js, so e.g. a Family Caregiver who already has a personal org
 // goes straight to ModeSelection instead of the organization step.
 //
@@ -37,7 +37,7 @@ export default function PINSetupScreen({ navigation, route }) {
   });
 
   // Called by usePinInput once all four digits are in: the first entry is
-  // remembered, the second must match it before the hash is saved.
+  // remembered, the second must match it before the PIN is saved.
   async function handlePinComplete(next) {
     if (stage === 'enter') {
       setFirstPin(next);
@@ -62,8 +62,7 @@ export default function PINSetupScreen({ navigation, route }) {
     setLoading(true);
     try {
       const uid = auth.currentUser?.uid;
-      const pinHash = await hashPin(next);
-      await setDoc(doc(db, 'users', uid), { pinHash }, { merge: true });
+      await savePin(next);
       if (mode === 'reset' && destination) {
         navigation.reset({ index: 0, routes: [{ name: destination }] });
       } else {
@@ -74,11 +73,11 @@ export default function PINSetupScreen({ navigation, route }) {
       }
     } catch (e) {
       console.error('[PINSetup] failed:', e.code, e.message);
-      // firestore.rules only accept a CHANGED PIN within a few minutes of
-      // the password being entered (ForgotPinScreen). Taking longer than
-      // that here is refused, so say what to do rather than "try again".
+      // setPin only accepts a CHANGED PIN within a few minutes of the
+      // password being entered (ForgotPinScreen). Taking longer than that
+      // here is refused, so say what to do rather than "try again".
       setError(
-        mode === 'reset' && e?.code === 'permission-denied'
+        mode === 'reset' && e?.code === 'functions/failed-precondition'
           ? 'For your security, please go back and confirm your password again.'
           : 'Something went wrong saving your PIN. Please try again.'
       );

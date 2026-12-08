@@ -70,7 +70,7 @@ export default function ChangeUsernameScreen({ navigation }) {
 
   const usernameError =
     username.length > 0 && !isValidUsername(username)
-      ? 'Only letters, numbers, periods, and underscores are allowed.'
+      ? 'Use 3–30 letters, numbers, periods, or underscores.'
       : '';
 
   async function handleSave() {
@@ -81,7 +81,7 @@ export default function ChangeUsernameScreen({ navigation }) {
       return;
     }
     if (!isValidUsername(username)) {
-      setError('Username can only contain letters, numbers, periods, and underscores.');
+      setError('Username must be 3–30 letters, numbers, periods, or underscores.');
       return;
     }
 

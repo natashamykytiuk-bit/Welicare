@@ -27,7 +27,8 @@
  *   to. Only settable to an org they created, or via the joinOrganization
  *   Cloud Function. For a Family Caregiver it's always their own family
  *   (personal) organization — they never join a facility.
- * @property {string} [pinHash] Hashed 4-digit PIN; missing until PINSetup.
+ * @property {boolean} [hasPin] Set by the setPin Cloud Function once a PIN exists (the PIN's hash itself is server-only, in pinSecrets/{uid}).
+ * @property {string} [pinHash] Old client-side SHA-256 of the PIN; removed by verifyPin on first use.
  * @property {boolean} [orgStepSkipped] Family Caregivers who skipped joining an org.
  * @property {string} [pendingOrgId] An organization this user asked to join
  *   with its invite code and is waiting for its administrator to approve.

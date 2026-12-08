@@ -7,6 +7,7 @@ const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const { requireVerified, requireUsage } = require('./authChecks');
 const { loadResidentContext } = require('./residentAccess');
+const { findCanaryOfKind, recordCanaryHit } = require('./canaries');
 const {
   PROMPT_VERSION,
   resolveKind,
@@ -93,6 +94,10 @@ async function callModel(system, prompt) {
   return data.content?.map((block) => block.text ?? '').join('\n') ?? '';
 }
 
+// Also used by canaryTrap.js to summarise canary incidents (same key, same
+// provider), so there is one place to change the model.
+exports.callModel = callModel;
+
 exports.generateSuggestions = onCall({ secrets: [anthropicApiKey] }, async (request) => {
   if (!request.auth) {
     throw new HttpsError('unauthenticated', 'You must be signed in.');
@@ -120,6 +125,24 @@ exports.generateSuggestions = onCall({ secrets: [anthropicApiKey] }, async (requ
       'Please update Welicare to the latest version to get suggestions.',
       { reason: 'app-update-required' }
     );
+  }
+
+  // A canary resident id (planted in a fake export, see functions/
+  // canaries.js) is never a real resident, so asking for one means someone
+  // found the bait. Recorded (which also revokes this caller's session),
+  // then refused with the same message as any resident you can't see, so
+  // the caller can't tell it was a trap. No real resident is affected.
+  const canaryResident = findCanaryOfKind('residentId', residentId);
+  if (canaryResident) {
+    const { getAdmin } = require('./shared');
+    await recordCanaryHit(getDb(), getAdmin().auth(), {
+      canary: canaryResident,
+      endpoint: 'generateSuggestions',
+      attempted: `AI suggestions requested for canary resident "${canaryResident.id}"`,
+      rawRequest: request.rawRequest,
+      uid: request.auth.uid,
+    });
+    throw new HttpsError('permission-denied', "You don't have access to this resident.");
   }
 
   // Counted before anything else is read or the model is called, and

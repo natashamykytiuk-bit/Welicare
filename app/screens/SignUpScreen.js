@@ -154,7 +154,7 @@ export default function SignUpScreen({ navigation, route }) {
 
   const usernameError =
     username.length > 0 && !isValidUsername(username)
-      ? 'Only letters, numbers, periods, and underscores are allowed.'
+      ? 'Use 3–30 letters, numbers, periods, or underscores.'
       : '';
   const passwordRules = getPasswordRules(password);
   const confirmError =
@@ -239,7 +239,7 @@ export default function SignUpScreen({ navigation, route }) {
       return TURNED_AWAY_MESSAGE;
     }
     if (!isValidUsername(username)) {
-      return 'Username can only contain letters, numbers, periods, and underscores.';
+      return 'Username must be 3–30 letters, numbers, periods, or underscores.';
     }
     if (needsCredentials && !isPasswordValid(password)) {
       return 'Password does not meet the requirements below.';

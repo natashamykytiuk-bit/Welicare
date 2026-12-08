@@ -32,8 +32,8 @@ const ACTIVITIES = [
     accent: 'music',
     icon: 'musical-notes-outline',
   },
-  { label: 'Games', screen: 'Games', accent: 'games', icon: 'game-controller-outline' },
-  { label: 'Trivia', screen: 'Trivia', accent: 'trivia', icon: 'help-circle-outline' },
+  // Trivia lives inside this category now (GamesScreen), next to the games.
+  { label: 'Games & Trivia', screen: 'Games', accent: 'games', icon: 'game-controller-outline' },
   { label: 'Photo Album', screen: 'PhotoAlbum', accent: 'photoAlbum', icon: 'images-outline' },
   {
     label: 'Movies & Videos',

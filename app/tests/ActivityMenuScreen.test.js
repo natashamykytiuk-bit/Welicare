@@ -67,7 +67,7 @@ describe('ActivityMenuScreen lock', () => {
     );
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     await render(<ActivityMenuScreen navigation={makeNavigation()} route={route} />);
-    expect(await screen.findByText('Games')).toBeTruthy();
+    expect(await screen.findByText('Games & Trivia')).toBeTruthy();
     // No "Complete Profile" banner: we don't know the profile's state.
     expect(screen.queryByText(/Complete Profile/)).toBeNull();
     expect(errorSpy).toHaveBeenCalled();

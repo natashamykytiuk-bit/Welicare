@@ -37,6 +37,23 @@ export const colors = {
     games: { icon: '#5A7A3A', bg: '#E4EDD9' },
     moviesVideos: { icon: '#8D5435', bg: '#F0E0D0' },
   },
+  // Each tile on the Games & Trivia menu gets its own colour so the games
+  // are easy to tell apart at a glance. Same tested pairs as the activity
+  // accents above (icons ≥ 3:1 on their tint).
+  gameTiles: {
+    memoryMatch: { icon: '#5A7A3A', bg: '#E4EDD9' },
+    wordGames: { icon: '#2D7D8F', bg: '#DAF0F4' },
+    molehunt: { icon: '#8A6040', bg: '#F0E8DF' },
+    trivia: { icon: '#7A6FA5', bg: '#EAE7F2' },
+  },
+  // Finish the Phrase theme packs, one colour each (same pairs again).
+  wordPacks: {
+    sayings: { icon: '#5A7A3A', bg: '#E4EDD9' },
+    movies: { icon: '#8D5435', bg: '#F0E0D0' },
+    songs: { icon: '#7A6FA5', bg: '#EAE7F2' },
+    carols: { icon: '#2D7D8F', bg: '#DAF0F4' },
+    hymns: { icon: '#8A6040', bg: '#F0E8DF' },
+  },
   // Molehunt's placeholder scene (games/molehunt/assets.js) until the
   // illustrator's artwork arrives. Soft, natural tones; the mole's fur is
   // dark enough to stand out against both the grass and the clay mound,

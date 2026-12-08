@@ -63,7 +63,11 @@ export function choiceCount(difficulty) {
 
 /**
  * The word buttons for one phrase: its answer plus `count - 1` other
- * phrases' answers, in shuffled order (so the answer isn't always first).
+ * words, in shuffled order (so the answer isn't always first).
+ *
+ * The other words are the phrase's hand-picked `choices` (wrong words
+ * that make sense in the line, so it takes real recall). A phrase without
+ * them falls back to other answers from the same pack.
  * @param {Phrase} phrase
  * @param {number} count
  * @param {() => number} [random]
@@ -71,19 +75,22 @@ export function choiceCount(difficulty) {
  * @returns {string[]}
  */
 export function choicesFor(phrase, count, random = Math.random, pool = PHRASES) {
+  const source = phrase.choices?.length ? phrase.choices : pool.map((p) => p.answer);
+  // A Set, since a pack's answers may repeat (e.g. "moon" in two songs);
+  // the answer itself is filtered out so it can't appear twice.
   const others = shuffle(
-    pool.map((p) => p.answer).filter((word) => word !== phrase.answer),
+    [...new Set(source)].filter((word) => word !== phrase.answer),
     random
   ).slice(0, count - 1);
   return shuffle([phrase.answer, ...others], random);
 }
 
 /**
- * A new round: phrasesPerRound(difficulty) different phrases, each with
- * its buttons.
+ * A new round: phrasesPerRound(difficulty) different phrases (fewer if
+ * the pack is smaller), each with its buttons.
  * @param {string} difficulty
  * @param {() => number} [random]
- * @param {Phrase[]} [pool]
+ * @param {Phrase[]} [pool] the chosen pack's phrases
  * @returns {Question[]}
  */
 export function buildRound(difficulty, random = Math.random, pool = PHRASES) {

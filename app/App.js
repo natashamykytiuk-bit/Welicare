@@ -376,7 +376,7 @@ export default function App() {
                 EmailVerificationScreen needing to know about App's state.
                 The onboarding-status effect above then naturally routes a
                 brand-new user to PINSetup, since they won't have a
-                pinHash yet. */}
+                PIN yet. */}
               <Stack.Screen name="EmailVerification">
                 {(props) => (
                   <EmailVerificationScreen

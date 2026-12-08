@@ -1,6 +1,9 @@
-// Username may only contain letters, numbers, periods, and underscores.
+// A username is 3–30 plain letters, numbers, periods and underscores.
+// firestore.rules (validUsername) enforces exactly the same rule on the
+// server, so a profile written around the app can't use a look-alike
+// Unicode name either — keep the two in step.
 export function isValidUsername(username) {
-  return /^[a-zA-Z0-9._]+$/.test(username);
+  return /^[a-zA-Z0-9._]{3,30}$/.test(username);
 }
 
 // Checks a password against each individual rule so the UI can show

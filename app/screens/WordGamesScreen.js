@@ -5,6 +5,7 @@ import gentleHaptic from '../components/games/gentleHaptic';
 import ProgressDots from '../components/games/ProgressDots';
 import useReduceMotion from '../hooks/useReduceMotion';
 import { buildRound, isCorrect, isRoundComplete } from '../games/finishThePhrase/logic';
+import { PACKS, packFor } from '../games/finishThePhrase/packs';
 import { colors, fonts, radii } from '../theme';
 
 // How long a finished phrase stays on screen, completed, before the next
@@ -13,10 +14,31 @@ const NEXT_PHRASE_DELAY_MS = 1800;
 
 const accent = colors.activities.games;
 
+// An Ionicons name per pack, shown on its card in the theme picker.
+const PACK_ICONS = {
+  sayings: 'chatbubble-ellipses',
+  movies: 'film',
+  songs: 'musical-notes',
+  carols: 'snow',
+  hymns: 'book',
+};
+
+// The theme picker on the setup screen: one button per pack (packs.js).
+const PACK_PICKER = {
+  key: 'pack',
+  label: 'Theme',
+  options: PACKS.map(({ key, label }) => ({
+    key,
+    label,
+    icon: PACK_ICONS[key],
+    color: colors.wordPacks[key],
+  })),
+};
+
 // Resident Mode → Games → Word Games. For now this goes straight to Finish
 // the Phrase, the only word game so far; when more are added this screen
-// can become a small menu of them. GameShell supplies the header,
-// difficulty picker and completion view; this screen only plays a round.
+// can become a small menu of them. GameShell supplies the header, theme
+// and difficulty pickers and completion view; this screen only plays a round.
 export default function WordGamesScreen({ navigation, route }) {
   return (
     <GameShell
@@ -24,11 +46,12 @@ export default function WordGamesScreen({ navigation, route }) {
       route={route}
       activityId="wordGames"
       title="Finish the Phrase"
-      description="Choose the word that finishes each familiar saying."
+      description="Pick a theme, then choose the word that finishes each line."
       completionMessage="Wonderful! You finished every phrase."
+      pickers={[PACK_PICKER]}
     >
-      {({ difficulty, onComplete }) => (
-        <FinishThePhraseBoard difficulty={difficulty} onComplete={onComplete} />
+      {({ difficulty, options, onComplete }) => (
+        <FinishThePhraseBoard difficulty={difficulty} pack={options.pack} onComplete={onComplete} />
       )}
     </GameShell>
   );
@@ -42,9 +65,13 @@ export default function WordGamesScreen({ navigation, route }) {
 //   (or, after the last one, onComplete() shows the completion view).
 // - any other word: that button quietly fades and stops responding. No
 //   message, no colour — the resident simply has one fewer to choose from.
-export function FinishThePhraseBoard({ difficulty, onComplete }) {
+//
+// Once finished, a phrase from a themed pack also shows where it comes
+// from (e.g. "Casablanca (1942)") and a question for the caregiver, so the
+// pause before the next phrase invites a chat about the memory.
+export function FinishThePhraseBoard({ difficulty, pack, onComplete }) {
   // Built once per round (GameShell remounts this for each round).
-  const [round] = useState(() => buildRound(difficulty));
+  const [round] = useState(() => buildRound(difficulty, Math.random, packFor(pack).phrases));
   const [index, setIndex] = useState(0);
   // Words already tried for the current phrase (shown faded).
   const [faded, setFaded] = useState(() => new Set());
@@ -106,6 +133,8 @@ export function FinishThePhraseBoard({ difficulty, onComplete }) {
           </Text>
           {phrase.after ? ` ${phrase.after}` : ''}
         </Text>
+        {solved && phrase.source ? <Text style={styles.source}>{phrase.source}</Text> : null}
+        {solved && phrase.prompt ? <Text style={styles.prompt}>{phrase.prompt}</Text> : null}
       </Animated.View>
 
       <View style={styles.choices}>
@@ -158,6 +187,20 @@ const styles = StyleSheet.create({
   },
   blank: { color: colors.textMuted },
   answer: { color: accent.icon },
+  source: {
+    fontFamily: fonts.sansBold,
+    fontSize: 28,
+    color: colors.textMuted,
+    textAlign: 'center',
+    marginTop: 24,
+  },
+  prompt: {
+    fontFamily: fonts.sansRegular,
+    fontSize: 26,
+    color: colors.textMuted,
+    textAlign: 'center',
+    marginTop: 8,
+  },
   choices: {
     flexDirection: 'row',
     flexWrap: 'wrap',

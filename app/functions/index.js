@@ -27,6 +27,11 @@ exports.generateSuggestions = require('./ai').generateSuggestions;
 exports.searchYouTube = require('./youtube').searchYouTube;
 // The public website's Contact form, rate-limited per IP (contactRequest.js).
 exports.submitContactRequest = require('./contactRequest').makeSubmitContactRequest();
+// Honeypot: bait endpoints behind the website's /.env, /api/** and
+// /backup/** rewrites, and the summariser for canary hits (canaryTrap.js,
+// canaries.js).
+exports.canaryTrap = require('./canaryTrap').canaryTrap;
+exports.onCanaryHit = require('./canaryTrap').onCanaryHit;
 
 // Activity-log triggers for changes the app makes directly (a resident
 // deleted, the volunteer permission changed) — see auditLog.js.
@@ -36,6 +41,10 @@ exports.auditVolunteerPermissions = triggers.auditVolunteerPermissions;
 
 exports.deleteAccount = accounts.deleteAccount;
 exports.resolveSignInEmail = accounts.resolveSignInEmail;
+
+// The staff/family-mode PIN, hashed and checked on the server (pin.js).
+exports.setPin = require('./pin').setPin;
+exports.verifyPin = require('./pin').verifyPin;
 
 exports.createOrganization = organizations.createOrganization;
 exports.regenerateInviteCode = organizations.regenerateInviteCode;

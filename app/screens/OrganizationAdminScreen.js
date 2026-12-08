@@ -456,7 +456,11 @@ export default function OrganizationAdminScreen({ navigation }) {
                   accessibilityLabel="Password"
                 />
                 <TouchableOpacity
-                  style={[styles.button, styles.inCard, (!password || unlocking) && styles.buttonDisabled]}
+                  style={[
+                    styles.button,
+                    styles.inCard,
+                    (!password || unlocking) && styles.buttonDisabled,
+                  ]}
                   onPress={handleUnlock}
                   disabled={!password || unlocking}
                   activeOpacity={0.85}
@@ -630,7 +634,11 @@ export default function OrganizationAdminScreen({ navigation }) {
                         {org.name || 'this organization'}?
                       </Text>
                       <TouchableOpacity
-                        style={[styles.button, styles.inCard, transferring && styles.buttonDisabled]}
+                        style={[
+                          styles.button,
+                          styles.inCard,
+                          transferring && styles.buttonDisabled,
+                        ]}
                         onPress={handleTransfer}
                         disabled={transferring}
                         activeOpacity={0.85}
@@ -704,7 +712,8 @@ export default function OrganizationAdminScreen({ navigation }) {
                           has to be typed. */}
                       <TouchableOpacity
                         style={[
-                          styles.button, styles.inCard,
+                          styles.button,
+                          styles.inCard,
                           styles.buttonDestructive,
                           (confirmName.trim() !== (org.name ?? '').trim() || deleting) &&
                             styles.buttonDisabled,
